@@ -37,7 +37,10 @@ let primitiveReady = false;
 
 function post(tag, detail, synchronous = false) {
   /* FB1400_POST_DISABLED */
-  if (params.get("hx1400") === "1" && params.get("telemetry") !== "1") {
+  /* STATIC_HOST: aucune télémétrie réseau. Sur GitHub Pages / hébergement statique
+     le POST /t renvoie 405 et ajoute des requêtes inutiles pendant l'exploit.
+     On garde uniquement une trace console si ?telemetry=1. */
+  if (params.get("telemetry") !== "1") {
     return;
   }
   if (params.get("hx1400") === "1" && !primitiveReady && !synchronous) {
