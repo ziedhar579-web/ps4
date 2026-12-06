@@ -1,7 +1,7 @@
 # SISKYL · PS4 GoldHEN Host — 13.52 / 14.00 / 14.02
 
 
-## Build `sis2` — correctif cache (important)
+## Build `sis3` — audit & finalisation
 
 Le navigateur PS4 garde les fichiers `.js` et `.bin` en cache tres longtemps.
 Cela pouvait relancer **l'ancien** `afterglow.js` (celui qui aliasait 14.02 sur
@@ -9,13 +9,19 @@ Cela pouvait relancer **l'ancien** `afterglow.js` (celui qui aliasait 14.02 sur
 
 Corrige dans ce build :
 
-- `afterglow.js`, `mem.js`, `int64.js` sont maintenant importes avec `?v=sis2`
+- `afterglow.js`, `mem.js`, `int64.js` sont importes avec `?v=sis3`
   (plus de module perime).
 - `fetchBytes()` et le chargement du patch set utilisent
-  `cache: "no-store"` **et** un parametre `_=sis2` : le payload et le patch set
+  `cache: "no-store"` **et** un parametre `_=sis3` : le payload et le patch set
   sont toujours retelecharges depuis le reseau.
-- Le pied de page affiche le build (`build sis2`). Si tu vois autre chose,
+- Le pied de page affiche le build (`build sis3`). Si tu vois autre chose,
   tu es sur une version en cache : recharge la page.
+- **Barriere firmware** : seuls 13.52, 14.00 et 14.02 lancent la chaine. Tout
+  autre firmware (dont 14.04) est refuse proprement, sans aucune ecriture noyau.
+- **Diagnostic** : [`diag.html`](diag.html) verifie en lecture seule le
+  navigateur, la resolution, le chargement des fichiers et les erreurs JS.
+- Documentation complete : [`AUDIT.md`](AUDIT.md), [`CHANGELOG.md`](CHANGELOG.md),
+  [`TESTS.md`](TESTS.md).
 
 
 ## 🔗 Lien à partager (version courte)

@@ -1,6 +1,6 @@
-import { establishPrimitive } from "./core.js?v=28";
-import { installWindowP, pairStatus } from "./mem.js?v=sis2";
-import { int64 } from "./int64.js?v=sis2";
+import { establishPrimitive } from "./core.js?v=29";
+import { installWindowP, pairStatus } from "./mem.js?v=sis3";
+import { int64 } from "./int64.js?v=sis3";
 import { offsetsFor, PS4 } from "./ps4_offsets.js?v=5";
 
 const outEl = document.getElementById("out");
@@ -191,7 +191,7 @@ function notify(title, body, kind, ms) {
     if (typeof window.__fbNotify === "function") window.__fbNotify(title, body, kind, ms);
   } catch (e) {}
 }
-function finishUI(ok) {
+function finishUI(ok, reason) {
   if (SHOW_LOG || !document.body) return;
   if (ok) {
     notify("GoldHEN chargé", "Noyau ouvert, payload en cours d'exécution.", "ok", 8000);
@@ -219,7 +219,27 @@ function finishUI(ok) {
     } catch (e) {}
     // Leave after DONE is shown. Do NOT navigate to about:blank -
     // PS4 browser keeps that as a home tile and cannot truly close tabs.
+  } else if (reason === "refuse") {
+    /* Refus volontaire (firmware non pris en charge) : on ne parle pas
+       d'echec ni de nouvelle tentative, parce qu'il n'y a rien a tenter. */
+    document.body.className = "fail";
+    try {
+      var mr = document.getElementById("msg");
+      if (mr) { mr.textContent = "NON PRIS EN CHARGE"; mr.className = "bad"; }
+      var fr = document.getElementById("failMsg");
+      if (fr) {
+        fr.textContent = "Aucune ecriture n'a ete faite. Firmwares supportes : 13.52, 14.00, 14.02.";
+        fr.style.display = "block";
+      }
+      var br = document.getElementById("run");
+      if (br) { br.disabled = false; }
+      if (typeof window.__fbShowRetry === "function") window.__fbShowRetry();
+    } catch (eR) {}
   } else {
+    try {
+      var f0 = document.getElementById("failMsg");
+      if (f0) f0.textContent = "Jailbreak failed - refresh the page and try again";
+    } catch (eF) {}
     notify("Jailbreak échoué", "Nouvelle tentative automatique en cours…", "bad", 7000);
     try {
       if (typeof window.__fbResetProgress === "function") window.__fbResetProgress();
@@ -375,6 +395,7 @@ let pinRestore = null;
 
 let jbRestoreHook = null;
 let allDone = false,
+  refused = false,
   jailbroken = false,
   kpatched = false,
   payloadRunning = false;
@@ -464,10 +485,34 @@ let allDone = false,
       state("firmware " + fwKey + " non supporte", "bad");
       mark("FIRMWARE", "UNSUPPORTED " + fwKey);
       notify("Firmware " + fwKey + " non supporte", NO_PUBLIC_EXPLOIT[fwKey], "bad", 15000);
-      say("[!] " + fwKey + " : " + NO_PUBLIC_EXPLOIT[fwKey]);
-      say("[!] firmwares supportes : 13.52, 14.00, 14.02");
+      mark("FIRMWARE", fwKey + " : " + NO_PUBLIC_EXPLOIT[fwKey]);
+      mark("FIRMWARE", "supported=13.52,14.00,14.02");
       allDone = true;
-      finishUI(false);
+      refused = true;
+      finishUI(false, "refuse");
+      return;
+    }
+    /* Barriere firmware. Seuls 13.52 / 14.00 / 14.02 ont une chaine complete
+       (tables noyau + patch set) livree dans ce host. Tout autre firmware
+       s'arreterait plus loin sur un 404 de blob : on le dit tout de suite,
+       sans rien ecrire. Les anciennes entrees de ps4_offsets.js (12.00,
+       12.50, 13.02, 13.50) restent dans le code mais leurs .bin ne sont pas
+       fournis ici -- donc on refuse proprement au lieu de partir en vrille. */
+    const SUPPORTED_FW = { "13.52": 1, "14.00": 1, "14.02": 1 };
+    if (!SUPPORTED_FW[fwKey] && params.get("legacy") !== "1") {
+      const isPs4 = /PlayStation\s*4/i.test(navigator.userAgent || "");
+      const why = isPs4
+        ? "Ce host ne livre la chaine complete que pour 13.52, 14.00 et 14.02. " +
+          "Aucune ecriture n'a ete faite sur la console."
+        : "Navigateur non-PS4 detecte : rien a exploiter ici. " +
+          "Ouvre ce lien dans le navigateur de la PS4 (13.52 / 14.00 / 14.02).";
+      state("firmware " + fwKey + " non pris en charge", "bad");
+      mark("FIRMWARE", "NOT-SHIPPED " + fwKey);
+      notify("Firmware " + fwKey + " non pris en charge", why, "bad", 12000);
+      mark("FIRMWARE", why);
+      allDone = true;
+      refused = true;
+      finishUI(false, "refuse");
       return;
     }
     notify("PlayStation 4 détectée", "Firmware " + fwKey + " · chaîne Afterglow", "ok", 5000);
@@ -1277,11 +1322,12 @@ let allDone = false,
 
     if (AFTERGLOW_MODE) {
       try {
+        /* Un drapeau de session n'est PAS une preuve : le noyau a pu etre
+           redemarre (Rest Mode, veille, crash) depuis. On ne saute donc plus
+           la chaine sur ce seul drapeau : afterglow verifie lui-meme, par un
+           mmap RWX reel, si le noyau est deja ouvert. */
         if (sessionStorage.getItem("fb_jb_done") === "1") {
-          mark("AFTERGLOW-SKIP", "already succeeded this browser session");
-          state("already jailbroken", "ok");
-          finishUI(true);
-          return;
+          mark("AFTERGLOW-SKIP", "session flag ignored -- kernel state is re-verified by the chain");
         }
       } catch (e) {}
       mark("AFTERGLOW", "fw=" + fwKey + " payload=" + PAYLOAD_FILE);
@@ -1297,7 +1343,7 @@ let allDone = false,
       if (!params.has("mode")) params.set("mode", "goldhen");
       let agOk = false, agRan = false;
       try {
-        const ag = await import("./afterglow.js?v=sis2");
+        const ag = await import("./afterglow.js?v=sis3");
         const agCtx = {
           p: p,
           callAddr: callAddr,
@@ -4691,7 +4737,7 @@ const pid = sc(SYS.getpid).i32;
   } catch (e) {
     mark("THREW", e && e.message ? e.message : String(e));
     state("threw", "bad");
-    try { await adviseRestart("exploit threw"); } catch (eR) {}
+    try { notify("Erreur", "La chaine a leve une exception. Rien de plus ne sera tente.", "bad", 9000); } catch (eR) {}
   } finally {
     try {
       if (jbRestoreHook) jbRestoreHook("finally");
@@ -4737,7 +4783,10 @@ const pid = sc(SYS.getpid).i32;
         (allDone ? "" : "  INCOMPLETE"),
     );
     try {
-      finishUI(payloadRunning);
+      /* Le finally s'execute meme apres un `return` : sans ce garde-fou il
+         ecrasait le refus firmware par un finishUI(false) qui declenchait en
+         plus la boucle de rechargement automatique. */
+      if (!refused) finishUI(payloadRunning);
     } catch (eUI) {}
   }
 })();

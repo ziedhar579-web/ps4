@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SISKYL &middot; Diagnostic navigateur (lecture seule)</title>
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b0b0b%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Arial%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22%23ffc94a%22 text-anchor=%22middle%22%3ES%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  font:16px/1.45 "Segoe UI","SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+  color:#e8dcc0;background:#0b0b0b;padding:1.2rem 1.2rem 3rem;
+}
+h1{font-size:1.6rem;color:#ffc94a;letter-spacing:.02em;margin-bottom:.2rem}
+h2{font-size:1.05rem;color:#ffc94a;margin:1.4rem 0 .5rem;text-transform:uppercase;letter-spacing:.08em}
+p.sub{color:#c9b98f;font-size:.85rem;margin-bottom:.2rem}
+.card{background:#121212;border:2px solid #5a4a1e;border-radius:16px;padding:1rem 1.1rem;margin:.8rem 0;max-width:60rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td{padding:.35rem .2rem;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+td.k{color:#c9b98f;white-space:nowrap;width:15rem}
+tr:last-child td{border-bottom:0}
+.ok{color:#7dffb3;font-weight:700}
+.bad{color:#ff8a8a;font-weight:700}
+.warn{color:#ffc857;font-weight:700}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;color:#ffc94a}
+a{color:#ffc94a}
+#log{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;color:#c9b98f;white-space:pre-wrap;max-height:16rem;overflow:auto}
+button{
+  font:inherit;font-weight:800;cursor:pointer;color:#0b0b0b;
+  background:#ffc94a;border:0;border-radius:999px;padding:.6rem 1.6rem;margin:.2rem .4rem .2rem 0;
+}
+button:focus{outline:3px solid #fff;outline-offset:3px}
+button.ghost{background:transparent;color:#ffc94a;border:2px solid #5a4a1e}
+.note{font-size:.8rem;color:#c9b98f;margin-top:.6rem}
+@media (max-width:700px){
+  body{padding:.9rem .8rem 2.4rem}
+  td.k{width:auto;display:block;border:0;padding-bottom:0}
+  td{display:block;border:0;padding:.15rem .2rem}
+  tr{display:block;border-bottom:1px solid rgba(255,255,255,.07);padding:.35rem 0}
+}
+</style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<h1>SISKYL &middot; Diagnostic navigateur</h1>
+<p class="sub">Page <b>en lecture seule</b>. Elle n'exploite rien, n'&eacute;crit rien, ne charge aucun payload.
+Elle sert uniquement &agrave; v&eacute;rifier que le navigateur et les fichiers du host r&eacute;pondent.</p>
+
+<div class="card">
+  <h2>Environnement</h2>
+  <table id="env"><tr><td class="k">Chargement</td><td>en cours&hellip;</td></tr></table>
+</div>
+
+<div class="card">
+  <h2>R&eacute;solution &amp; affichage</h2>
+  <table id="disp"></table>
+</div>
+
+<div class="card">
+  <h2>Fichiers du host</h2>
+  <p class="sub">Chaque fichier est demand&eacute; en <code>no-store</code> et compar&eacute; &agrave; sa taille attendue.</p>
+  <table id="files"></table>
+</div>
+
+<div class="card">
+  <h2>Erreurs JavaScript</h2>
+  <table id="errs"><tr><td class="k">Erreurs</td><td id="errCount" class="ok">0</td></tr></table>
+</div>
+
+<div class="card">
+  <h2>Journal</h2>
+  <div id="log"></div>
+  <div style="margin-top:.8rem">
+    <button id="again" type="button">Relancer les tests</button>
+    <button id="copy" class="ghost" type="button">Copier le rapport</button>
+    <a href="jb.html" style="margin-left:.6rem;font-weight:700">Retour au host</a>
+  </div>
+  <p class="note">Ce diagnostic ne peut pas lire le firmware exact de la console ni d&eacute;tecter GoldHEN :
+  une page Web n'a aucune interface fiable pour cela. Le firmware affich&eacute; ici vient uniquement du
+  User-Agent, il est donc <b>indicatif</b>.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var errors = [];
+  var logEl = document.getElementById("log");
+  function log(s) {
+    try { logEl.textContent += s + "\n"; } catch (e) {}
+  }
+  window.addEventListener("error", function (e) {
+    errors.push((e && e.message) || "error");
+    var c = document.getElementById("errCount");
+    if (c) { c.textContent = String(errors.length); c.className = "bad"; }
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    errors.push("promise: " + ((e && e.reason && e.reason.message) || e.reason));
+    var c = document.getElementById("errCount");
+    if (c) { c.textContent = String(errors.length); c.className = "bad"; }
+  });
+
+  function row(tbl, k, v, cls) {
+    var tr = document.createElement("tr");
+    var a = document.createElement("td"); a.className = "k"; a.textContent = k;
+    var b = document.createElement("td"); b.textContent = v;
+    if (cls) b.className = cls;
+    tr.appendChild(a); tr.appendChild(b); tbl.appendChild(tr);
+    return b;
+  }
+
+  var FILES = [
+    ["jb.html", 40000],
+    ["jb.js", 100000],
+    ["afterglow.js", 80000],
+    ["core.js", 30000],
+    ["mem.js", 15000],
+    ["int64.js", 1500],
+    ["ps4_offsets.js", 15000],
+    ["kylian.bin", 290000],
+    ["patchset-1352.bin", 600],
+    ["patchset-1400.bin", 600],
+    ["patchset-1402.bin", 600],
+    ["welcome-siskyl.jpg", 50000],
+    ["qr-code.png", 5000]
+  ];
+
+  function env() {
+    var t = document.getElementById("env");
+    while (t.firstChild) t.removeChild(t.firstChild);
+    var ua = navigator.userAgent || "";
+    var isPs4 = /PlayStation\s*4/i.test(ua);
+    var m = /PlayStation\s*4[\/\s]+(\d+\.\d+)/i.exec(ua);
+    row(t, "JavaScript", "actif", "ok");
+    row(t, "Navigateur", ua.slice(0, 120));
+    row(t, "PlayStation 4", isPs4 ? "oui" : "non", isPs4 ? "ok" : "warn");
+    row(t, "Firmware (User-Agent)", m ? m[1] + " (indicatif)" : "non fourni par le navigateur", "warn");
+    row(t, "En ligne", navigator.onLine ? "oui" : "non", navigator.onLine ? "ok" : "bad");
+    row(t, "Protocole", location.protocol);
+    row(t, "Origine", location.origin);
+    row(t, "Cookies", navigator.cookieEnabled ? "actives" : "desactives");
+    row(t, "localStorage", probeStore("localStorage"), "ok");
+    row(t, "sessionStorage", probeStore("sessionStorage"), "ok");
+    row(t, "HTTPS", location.protocol === "https:" ? "oui" : "non", location.protocol === "https:" ? "ok" : "warn");
+  }
+  function probeStore(name) {
+    try {
+      var s = window[name];
+      s.setItem("__t", "1"); s.removeItem("__t");
+      return "disponible";
+    } catch (e) { return "indisponible (" + ((e && e.name) || "erreur") + ")"; }
+  }
+
+  function disp() {
+    var t = document.getElementById("disp");
+    while (t.firstChild) t.removeChild(t.firstChild);
+    row(t, "Ecran", window.screen ? (screen.width + " x " + screen.height) : "inconnu");
+    row(t, "Fenetre", window.innerWidth + " x " + window.innerHeight);
+    row(t, "Ratio de pixels", String(window.devicePixelRatio || 1));
+    row(t, "Orientation", (screen.orientation && screen.orientation.type) || "inconnue");
+    row(t, "Couleurs", String((screen.colorDepth || 0)) + " bits");
+    row(t, "Tactile", ("ontouchstart" in window) ? "oui" : "non");
+    row(t, "Zone visible", document.documentElement.clientWidth + " x " + document.documentElement.clientHeight);
+  }
+
+  function checkFiles() {
+    var t = document.getElementById("files");
+    while (t.firstChild) t.removeChild(t.firstChild);
+    var pending = FILES.length;
+    var bad = 0;
+    FILES.forEach(function (f) {
+      var name = f[0], min = f[1];
+      var cell = row(t, name, "test en cours…");
+      var t0 = Date.now();
+      fetch(name + "?_diag=" + Date.now(), { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.arrayBuffer();
+        })
+        .then(function (buf) {
+          var ms = Date.now() - t0;
+          var n = buf.byteLength;
+          if (n < min) {
+            cell.textContent = n + " octets (trop petit, attendu > " + min + ") — " + ms + " ms";
+            cell.className = "bad"; bad++;
+          } else {
+            cell.textContent = n + " octets — " + ms + " ms";
+            cell.className = "ok";
+          }
+          log("[ok] " + name + " " + n + " o " + ms + " ms");
+        })
+        .catch(function (e) {
+          cell.textContent = "ECHEC : " + ((e && e.message) || e);
+          cell.className = "bad"; bad++;
+          log("[!!] " + name + " " + ((e && e.message) || e));
+        })
+        .then(function () {
+          pending--;
+          if (pending === 0) {
+            log("---");
+            log(bad === 0 ? "Tous les fichiers repondent." : bad + " fichier(s) en echec.");
+            log("Erreurs JS : " + errors.length);
+          }
+        });
+    });
+  }
+
+  function run() {
+    logEl.textContent = "";
+    log("SISKYL diagnostic " + new Date().toISOString());
+    env(); disp(); checkFiles();
+  }
+
+  document.getElementById("again").onclick = run;
+  document.getElementById("copy").onclick = function () {
+    var txt = "SISKYL DIAG\n" + (navigator.userAgent || "") + "\n"
+      + "ecran=" + (window.screen ? screen.width + "x" + screen.height : "?")
+      + " fenetre=" + window.innerWidth + "x" + window.innerHeight + "\n\n"
+      + logEl.textContent;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+      }
+      log("rapport copie");
+    } catch (e) { log("copie impossible : " + e); }
+  };
+
+  run();
+})();
+</script>
+</body>
+</html>

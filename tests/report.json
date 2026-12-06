@@ -1,0 +1,335 @@
+{
+  "syntax": [
+    {
+      "file": "afterglow.js",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "file": "core.js",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "file": "fb_kbase.js",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "file": "fb_kevent.js",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "file": "fb_tables.js",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "file": "int64.js",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "file": "jb.js",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "file": "mem.js",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "file": "ps4_offsets.js",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "file": "rpc_worker.js",
+      "ok": true,
+      "err": ""
+    }
+  ],
+  "http": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "bytes": 1167,
+      "ok": true
+    },
+    {
+      "file": "jb.html",
+      "status": 200,
+      "bytes": 49011,
+      "ok": true
+    },
+    {
+      "file": "diag.html",
+      "status": 200,
+      "bytes": 9792,
+      "ok": true
+    },
+    {
+      "file": "jb.js",
+      "status": 200,
+      "bytes": 147311,
+      "ok": true
+    },
+    {
+      "file": "afterglow.js",
+      "status": 200,
+      "bytes": 106075,
+      "ok": true
+    },
+    {
+      "file": "core.js",
+      "status": 200,
+      "bytes": 44295,
+      "ok": true
+    },
+    {
+      "file": "mem.js",
+      "status": 200,
+      "bytes": 26858,
+      "ok": true
+    },
+    {
+      "file": "int64.js",
+      "status": 200,
+      "bytes": 2548,
+      "ok": true
+    },
+    {
+      "file": "ps4_offsets.js",
+      "status": 200,
+      "bytes": 18915,
+      "ok": true
+    },
+    {
+      "file": "kylian.bin",
+      "status": 200,
+      "bytes": 298776,
+      "ok": true
+    },
+    {
+      "file": "patchset-1352.bin",
+      "status": 200,
+      "bytes": 632,
+      "ok": true
+    },
+    {
+      "file": "patchset-1400.bin",
+      "status": 200,
+      "bytes": 641,
+      "ok": true
+    },
+    {
+      "file": "patchset-1402.bin",
+      "status": 200,
+      "bytes": 641,
+      "ok": true
+    },
+    {
+      "file": "src/kpatches/1402.bin",
+      "status": 200,
+      "bytes": 641,
+      "ok": true
+    },
+    {
+      "file": "patches/1402.bin",
+      "status": 200,
+      "bytes": 641,
+      "ok": true
+    },
+    {
+      "file": "welcome-siskyl.jpg",
+      "status": 200,
+      "bytes": 75999,
+      "ok": true
+    },
+    {
+      "file": "qr-code.png",
+      "status": 200,
+      "bytes": 15520,
+      "ok": true
+    },
+    {
+      "file": "README.md",
+      "status": 200,
+      "bytes": 7341,
+      "ok": true
+    },
+    {
+      "file": ".nojekyll",
+      "status": 200,
+      "bytes": 0,
+      "ok": true
+    }
+  ],
+  "pages": [
+    {
+      "page": "index.html",
+      "title": "",
+      "pageerrors": [],
+      "console_errors": [],
+      "http_4xx": [],
+      "ok": true
+    },
+    {
+      "page": "jb.html",
+      "title": "",
+      "pageerrors": [],
+      "console_errors": [],
+      "http_4xx": [],
+      "ok": true
+    },
+    {
+      "page": "diag.html",
+      "title": "SISKYL · Diagnostic navigateur (lecture seule)",
+      "pageerrors": [],
+      "console_errors": [],
+      "http_4xx": [],
+      "ok": true
+    }
+  ],
+  "links": [
+    {
+      "from": "index.html",
+      "href": "https://github.com/X-F1REBALL-X",
+      "external": true
+    },
+    {
+      "from": "index.html",
+      "href": "diag.html",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "from": "jb.html",
+      "href": "https://github.com/X-F1REBALL-X",
+      "external": true
+    },
+    {
+      "from": "jb.html",
+      "href": "diag.html",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "from": "diag.html",
+      "href": "jb.html",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "responsive": [
+    {
+      "viewport": "1920x1080",
+      "horizontal_overflow": false,
+      "run_button_visible": true,
+      "run_button_px": {
+        "w": 480,
+        "h": 65
+      },
+      "ok": true
+    },
+    {
+      "viewport": "1280x720",
+      "horizontal_overflow": false,
+      "run_button_visible": true,
+      "run_button_px": {
+        "w": 480,
+        "h": 65
+      },
+      "ok": true
+    },
+    {
+      "viewport": "1024x768",
+      "horizontal_overflow": false,
+      "run_button_visible": true,
+      "run_button_px": {
+        "w": 480,
+        "h": 65
+      },
+      "ok": true
+    },
+    {
+      "viewport": "800x600",
+      "horizontal_overflow": false,
+      "run_button_visible": true,
+      "run_button_px": {
+        "w": 480,
+        "h": 65
+      },
+      "ok": true
+    },
+    {
+      "viewport": "640x360",
+      "horizontal_overflow": false,
+      "run_button_visible": true,
+      "run_button_px": {
+        "w": 480,
+        "h": 51
+      },
+      "ok": true
+    }
+  ],
+  "firmware": [
+    {
+      "ua_fw": "13.52",
+      "expected": "chain",
+      "detected_fw": "13.52",
+      "chain": "Afterglow",
+      "msg": "Prêt",
+      "status": "Jailbreaking",
+      "body_class": "running",
+      "pageerrors": [],
+      "ok": true
+    },
+    {
+      "ua_fw": "14.00",
+      "expected": "chain",
+      "detected_fw": "14.00",
+      "chain": "Afterglow",
+      "msg": "Prêt",
+      "status": "Jailbreaking",
+      "body_class": "running",
+      "pageerrors": [],
+      "ok": true
+    },
+    {
+      "ua_fw": "14.02",
+      "expected": "chain",
+      "detected_fw": "14.02",
+      "chain": "Afterglow",
+      "msg": "Prêt",
+      "status": "Jailbreaking",
+      "body_class": "running",
+      "pageerrors": [],
+      "ok": true
+    },
+    {
+      "ua_fw": "14.04",
+      "expected": "refuse",
+      "detected_fw": "14.04",
+      "chain": "aucune",
+      "msg": "NON PRIS EN CHARGE",
+      "status": "Almost done",
+      "body_class": "fail",
+      "pageerrors": [],
+      "ok": true
+    },
+    {
+      "ua_fw": "12.00",
+      "expected": "refuse",
+      "detected_fw": "12.00",
+      "chain": "aucune",
+      "msg": "NON PRIS EN CHARGE",
+      "status": "Almost done",
+      "body_class": "fail",
+      "pageerrors": [],
+      "ok": true
+    }
+  ]
+}
