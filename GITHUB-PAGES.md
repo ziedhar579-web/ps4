@@ -65,21 +65,19 @@ un `.bin` manquant → revérifie les lignes ci-dessus.
 
 ---
 
-## Ce qui change entre GitHub Pages et un serveur local
+## Cache : rien à vider, jamais de version périmée
 
-| Point | GitHub Pages | Serveur local (`serve.py`) |
-|---|---|---|
-| HTTPS | ✅ oui (obligatoire pour certaines fonctions du navigateur PS4) | ❌ http |
-| Accès | partout dans le monde | réseau local seulement |
-| En-têtes MIME personnalisés | ❌ non | ✅ oui |
-| Cache hors-ligne AppCache | ⚠️ partiel (MIME non contrôlable) | ✅ complet |
+Le cache hors-ligne AppCache a été **retiré volontairement**. Il causait un vrai
+problème : quand un fichier listé dans le manifeste disparaît ou change, la mise à
+jour échoue et le navigateur continue de servir **l'ancienne version** indéfiniment.
+Tes abonnés auraient pu lancer un host obsolète sans jamais le savoir.
 
-Conséquence : sur GitHub Pages, le **cache hors-ligne** (`cache.appcache`) peut ne
-pas s'installer, car GitHub sert ce fichier avec un type MIME générique. **Le host
-fonctionne quand même à 100 %** : il retélécharge simplement les fichiers à chaque
-visite. Le mode hors-ligne complet reste disponible avec `serve.py` en local.
+Désormais :
+- GitHub Pages envoie `cache-control: max-age=600` sur le HTML → au pire 10 minutes
+  de retard après une mise à jour, jamais plus.
+- `serve.py` envoie `no-store` sur HTML/JS/BIN → toujours la dernière version en local.
 
----
+Rien à faire côté PS4 : pas de manifeste à incrémenter, pas de cache à purger.
 
 ## Partager proprement avec tes abonnés
 
@@ -102,5 +100,5 @@ ajoute-la aux favoris du navigateur.
 ## Mettre à jour le host plus tard
 
 Remplace les fichiers sur GitHub (Add file → Upload files), commit, et GitHub Pages
-republie automatiquement en ~1 minute. Pense à incrémenter la ligne `# rev ...` en
-tête de `cache.appcache` pour forcer les navigateurs à recharger le cache.
+republie automatiquement en ~1 minute. Rien d'autre à faire : le navigateur PS4
+recharge la nouvelle version sous 10 minutes maximum.

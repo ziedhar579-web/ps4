@@ -124,7 +124,6 @@ clic pour fermer :
 | `src/kpatches/`, `patches/` | copies de secours des patchsets |
 | `welcome-siskyl.jpg` | écran d'accueil |
 | `qr-code.png` | QR code du lien |
-| `cache.appcache`, `cache.html` | cache hors-ligne |
 | `serve.py`, `start-host.sh`, `start-host.ps1` | serveur local |
 | `GITHUB-PAGES.md` | guide de publication |
 | `.nojekyll` | empêche GitHub de filtrer `src/` et `patches/` |
@@ -138,7 +137,7 @@ python3 serve.py 8098
 ```
 
 Puis sur la PS4 : `http://<IP-du-PC>:8098/jb.html`
-(`serve.py` sert `.appcache` en `text/cache-manifest`, ce qui active le hors-ligne complet.)
+Le serveur envoie `Cache-Control: no-store` sur le HTML/JS pour que la PS4 recharge toujours la dernière version.
 
 ---
 

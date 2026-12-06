@@ -2,8 +2,8 @@
 """SISKYL GoldHEN host - local HTTP server for the PS4 browser.
 
 Why not `python3 -m http.server`:
-  * the PS4 AppCache refuses a manifest served as application/octet-stream,
-    so .appcache must go out as text/cache-manifest;
+  * no AppCache any more: HTML/JS/BIN go out as no-store so the PS4 always
+    reloads the current build instead of a stale cached copy;
   * .bin payloads and patch sets must not be sniffed as HTML;
   * the host is edited often, so HTML/JS/bin answers carry no-store while
     images may be cached.
@@ -18,7 +18,6 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
 
 MIME = {
-    ".appcache": "text/cache-manifest",
     ".bin": "application/octet-stream",
     ".js": "text/javascript",
     ".mjs": "text/javascript",
@@ -79,7 +78,7 @@ if __name__ == "__main__":
     print("")
     print("Navigateur PS4 :")
     print("  http://%s:%d/" % (ip, PORT))
-    print("  http://%s:%d/cache.html   (mise en cache hors-ligne)" % (ip, PORT))
+    print("  http://%s:%d/jb.html      (host, a ouvrir sur la PS4)" % (ip, PORT))
     print("  http://%s:%d/jb.html" % (ip, PORT))
     print("")
     print("Ctrl+C pour arreter.")
