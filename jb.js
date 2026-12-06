@@ -11,7 +11,7 @@ let passCount = 0,
 let armedEver = false;
 const params = new URLSearchParams(location.search);
 (function () {
-  // 13.52 / 14.00 / 14.02 / 14.04 use afterglow; legacy hx1400 via ?hx1400=1
+  // 13.52 / 14.00 / 14.02 use afterglow (14.04 : aucun exploit public); legacy hx1400 via ?hx1400=1
   let hxDefault = "0";
   try {
     const m = (navigator.userAgent || "").match(/PlayStation\s+4[\/ ](\d+)\.(\d+)/);
@@ -453,6 +453,23 @@ let allDone = false,
     }
     const fwKey = key || "unknown";
     try { if (typeof window.__fbSetFw === "function") window.__fbSetFw(key || ""); } catch (e) {}
+
+    /* VERITE TECHNIQUE : 14.04 n'a aucun exploit public (userland ni kernel).
+       On refuse tout de suite, avant la moindre etape, pour ne pas laisser
+       croire que quelque chose est en cours. */
+    const NO_PUBLIC_EXPLOIT = {
+      "14.04": "Aucun exploit public pour le FW 14.04. Sony a corrige Slopkit et Afterglow. Rien n'a ete modifie sur la console.",
+    };
+    if (NO_PUBLIC_EXPLOIT[fwKey] && params.get("force") !== "1") {
+      state("firmware " + fwKey + " non supporte", "bad");
+      mark("FIRMWARE", "UNSUPPORTED " + fwKey);
+      notify("Firmware " + fwKey + " non supporte", NO_PUBLIC_EXPLOIT[fwKey], "bad", 15000);
+      say("[!] " + fwKey + " : " + NO_PUBLIC_EXPLOIT[fwKey]);
+      say("[!] firmwares supportes : 13.52, 14.00, 14.02");
+      allDone = true;
+      finishUI(false);
+      return;
+    }
     notify("PlayStation 4 détectée", "Firmware " + fwKey + " · chaîne Afterglow", "ok", 5000);
 
     const PRIMITIVE_ONLY = params.get("stop") === "primitive";
@@ -541,7 +558,7 @@ let allDone = false,
     const KEEP_JB = params.get("keepjb") === "1";
 
     const FB1400_MODE = params.get("hx1400") === "1";
-    const AFTERGLOW_MODE = fwKey === "14.04" || fwKey === "14.02" || fwKey === "14.00" || fwKey === "13.52" || params.get("afterglow") === "1";
+    const AFTERGLOW_MODE = fwKey === "14.02" || fwKey === "14.00" || fwKey === "13.52" || params.get("afterglow") === "1";
     const NEED_K = (FB1400_MODE || AFTERGLOW_MODE) ? [] : [
       "k_idt_rsvd",
       "k_oid_kern_file",

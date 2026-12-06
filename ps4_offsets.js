@@ -694,23 +694,26 @@ PS4["14.02"] = Object.assign({}, PS4["14.00"], {
   kpatch: "1400.bin",
 });
 
-// SISKYL build: 14.04. Same WebKit build as 13.52 and, as far as has been
-// observed, the same kernel layout as 14.02 -- so the 14.02 column is reused
-// verbatim, together with the 14.02 kernel patch set (patchset-1404.bin is a
-// byte-for-byte copy of patchset-1402.bin). If a kdump ever shows a moved
-// offset, replace this entry and patchset-1404.bin with measured values;
-// nothing else in the chain needs to change.
-PS4["14.04"] = Object.assign({}, PS4["14.02"], {
-  alias_of: "14.02",
+// SISKYL build: 14.04 -- NON SUPPORTE.
+// Verite technique : il n'existe aucun exploit public (userland ni kernel)
+// pour le firmware 14.04. Sony a corrige Slopkit et Afterglow dans cette
+// revision. Source : consolemods.org/wiki/PS4:Exploit_Chart
+//   -> "14.04 | No public userland exploit exists | No public kernel exploit exists"
+// Upstream afterglow-web ne publie d'ailleurs aucun patchset-1404.bin.
+// On declare donc l'entree SANS payload et SANS kpatch : le host refuse la
+// chaine avant toute ecriture ring-0 au lieu de reutiliser les offsets 14.02
+// (qui ne sont plus valables et brickeraient la console).
+PS4["14.04"] = {
+  alias_of: null,
   fw_status:
     "state=14.04 " +
-    "webkit=13.52-identical " +
-    "kernel=afterglow-14.02-table " +
-    "kpatch=patchset-1404.bin (14.02 set) " +
-    "payload=kylian.bin-Kylian-v2.4b18.14",
-  payload: "kylian.bin",
-  kpatch: "1404.bin",
-});
+    "supported=NO " +
+    "reason=aucun-exploit-public " +
+    "action=aucune-ecriture",
+  payload: null,
+  kpatch: null,
+  unsupported: true,
+};
 
 export function offsetsFor(uaString) {
   const m = (uaString || "").match(/PlayStation\s+4[\/ ](\d+)\.(\d+)/);

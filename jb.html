@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>SISKYL · PS4 13.52 / 14.00 / 14.02 / 14.04 Jailbreak</title>
-<meta name="description" content="SISKYL GoldHEN host - PS4 13.52 / 14.00 / 14.02 / 14.04 jailbreak by X-F1REBALL-X"/>
+<title>SISKYL · PS4 13.52 / 14.00 / 14.02 Jailbreak</title>
+<meta name="description" content="SISKYL GoldHEN host - PS4 13.52 / 14.00 / 14.02 jailbreak by X-F1REBALL-X"/>
 <meta name="theme-color" content="#14251b"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2306110a%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Arial%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22%2339ff14%22 text-anchor=%22middle%22%3ES%3C/text%3E%3C/svg%3E"/>
 <style>
@@ -352,13 +352,13 @@ window.jailbreakSuccess = function () {
 <div id="ghWelcome" aria-hidden="true"><img src="welcome-siskyl.jpg" alt="SISKYL" width="1280" height="720"><div id="ghOverlay"><div class="ghv">GoldHEN</div><div class="ghs" id="ghVer">v2.4b18.14</div><div class="ghf" id="ghFw">FW -</div></div></div>
 <div id="fbToasts" role="status" aria-live="polite"></div>
 <div class="wrap">
-  <div class="ver-pill" id="appVer">13.52-14.04</div>
+  <div class="ver-pill" id="appVer">13.52-14.02</div>
 
   <div id="splash" aria-hidden="false">
     <main class="main">
       <section class="hero card home-panel" id="homeCard">
         <div class="home-deco" aria-hidden="true">
-          <div class="home-title"><span class="wk">PS4</span> 13.52 / 14.00 / 14.02 / 14.04 Jailbreak</div>
+          <div class="home-title"><span class="wk">PS4</span> 13.52 / 14.00 / 14.02 Jailbreak</div>
           <div class="home-div">
             <i></i>
             <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -374,6 +374,11 @@ window.jailbreakSuccess = function () {
           <button id="run" type="button">Start</button>
         </div>
         <p id="sub">SISKYL &middot; press Start when ready</p>
+        <p id="fwNote" style="margin:.55rem auto 0;max-width:34rem;font-size:.78rem;line-height:1.45;color:#9fcaae">
+          FW support&eacute;s : <b style="color:#39ff14">13.52 &middot; 14.00 &middot; 14.02</b>.
+          Le <b>14.04</b> n'a <b>aucun exploit public</b> (Sony a corrig&eacute; Slopkit et Afterglow) :
+          le host refuse proprement et <b>n'&eacute;crit rien</b> dans la console.
+        </p>
       </section>
 
       <section class="card home-info" id="homeInfo" aria-label="Console info">
@@ -392,7 +397,7 @@ window.jailbreakSuccess = function () {
   <main id="loader" hidden>
     <section class="hero card center postjb-card home-panel">
       <div class="home-deco" aria-hidden="true">
-        <div class="home-title" id="titleMsg"><span class="wk">PS4</span> 13.52 / 14.00 / 14.02 / 14.04 Jailbreak</div>
+        <div class="home-title" id="titleMsg"><span class="wk">PS4</span> 13.52 / 14.00 / 14.02 Jailbreak</div>
         <div class="home-div">
           <i></i>
           <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -437,7 +442,7 @@ window.jailbreakSuccess = function () {
       <span class="t">Kylian</span>
       <span class="d" id="payloadVer">v2.4b18.14</span>
     </div>
-    <p class="hint" id="payloadHint">Kylian for FW 13.52 / 14.00 / 14.02 / 14.04</p>
+    <p class="hint" id="payloadHint">Kylian for FW 13.52 / 14.00 / 14.02</p>
     <p class="label slim">Timing</p>
     <div class="chip-row">
       <span class="mini" id="autoStartTile" tabindex="0" role="button" style="cursor:pointer">Auto-start <span id="autoStartState">Off</span></span>
@@ -873,7 +878,7 @@ window.jailbreakSuccess = function () {
     setText('ldChain', CHAIN);
     setText('autoStartState', autoOn ? 'On' : 'Off');
     if (fw && fw !== '-') {
-      setText('appVer', '13.52-14.04');
+      setText('appVer', '13.52-14.02');
       var ht = document.querySelector('.home-title');
       if (ht) ht.innerHTML = '<span class="wk">PS4</span> ' + fw + ' Jailbreak';
       var tm = document.getElementById('titleMsg');

@@ -210,14 +210,25 @@ const PATCH_TABLE = {
 };
 
 /* --- SISKYL: firmware 14.04 -------------------------------------------
-   14.04 ships the same WebKit build as 13.52 and the same kernel layout as
-   14.02, so the 14.02 column is reused verbatim. Declared here (after the
-   three tables exist) so setFirmware("14.04") resolves instead of refusing.
-   If a kdump ever shows a moved offset, replace these three assignments with
-   measured values -- nothing else in the chain needs to change. */
-FIRMWARE["14.04"] = Object.assign({}, FIRMWARE["14.02"]);
-PATCH_TABLE["14.04"] = PATCH_TABLE["14.02"].slice();
-BOOTSTRAP_TABLE["14.04"] = BOOTSTRAP_TABLE["14.02"];
+   VERITE TECHNIQUE : il n'existe AUCUN exploit public (ni userland, ni kernel)
+   pour le firmware 14.04. Sony a corrige Slopkit et Afterglow dans cette
+   revision. Source : consolemods.org/wiki/PS4:Exploit_Chart ->
+   « 14.04 : No public userland exploit / No public kernel exploit ».
+   Upstream afterglow-web ne fournit d'ailleurs aucun patchset-1404.bin.
+
+   On ne declare donc PAS 14.04 dans les tables. setFirmware("14.04") doit
+   echouer, et la chaine doit s'arreter AVANT la moindre ecriture ring-0.
+   Reutiliser les offsets 14.02 ici serait un mensonge dangereux : les
+   adresses ont bouge, on ecrirait dans le noyau au hasard.
+
+   Si un jour un exploit public sort : ajouter les vraies valeurs mesurees
+   dans FIRMWARE / PATCH_TABLE / BOOTSTRAP_TABLE + un patchset-1404.bin
+   verifie, et rien d'autre a changer. */
+const UNSUPPORTED_FW = {
+  "14.04":
+    "Aucun exploit public n'existe pour le firmware 14.04 (Sony a corrige " +
+    "Slopkit et Afterglow). Rien n'a ete modifie sur la console.",
+};
 
 let PATCHES = null;
 
@@ -1384,8 +1395,8 @@ const PT = {
 
 /* ------------------------------------------------------- kernel preflight
    Everything below writes into ring 0 at addresses taken from a table. On a
-   firmware whose table was never measured -- 14.04 is exactly that case, it
-   borrows the 14.02 column -- a wrong entry does not fail politely: it
+   firmware whose table was never measured -- 14.04 is exactly that case, and
+   it is now refused before this point -- a wrong entry does not fail politely: it
    patches whatever happens to live at that address. So before the first
    write, three read-only questions are asked of the live kernel:
 
@@ -2540,7 +2551,25 @@ export async function runAfterglow(ctx, opts) {
   /* Every address below is firmware specific. Without a table for this one
      the chain would write 14.00 offsets into a different kernel. */
   if (!setFirmware(ctx.fw)) {
-    ctx.mark("AG", "no kernel stage for firmware " + ctx.fw + " -- refusing");
+    const why = UNSUPPORTED_FW[ctx.fw];
+    ctx.mark("AG", why
+      ? "firmware " + ctx.fw + " : aucun exploit public -- refus, aucune ecriture"
+      : "no kernel stage for firmware " + ctx.fw + " -- refusing");
+    if (why) {
+      /* pas de say() ici : le host n'est pas encore installe a ce stade */
+      ctx.mark("AG", "[!] " + ctx.fw + " : " + why);
+      ctx.mark("AG", "[!] firmwares reellement supportes : 13.52, 14.00, 14.02");
+    }
+    try {
+      if (typeof window.__fbNotify === "function") {
+        window.__fbNotify(
+          "Firmware " + ctx.fw + " non supporte",
+          why || "Aucune chaine noyau pour ce firmware. Rien n'a ete modifie.",
+          "bad",
+          12000,
+        );
+      }
+    } catch (e) {}
     return false;
   }
   const max = (opts && opts.tries) || 4;
