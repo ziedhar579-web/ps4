@@ -21,7 +21,7 @@ navigateur de la PS4, sans PC allumé, sans DNS, sans rien installer.
 5. Sur la page qui s'affiche, clique sur **« uploading an existing file »**
 6. Glisse **tout le contenu** du dossier `SISKYL-GoldHEN-Host/` (pas le dossier
    lui-même, son contenu : `jb.html`, `jb.js`, `afterglow.js`, `kylian.bin`,
-   `patchset-1404.bin`, `src/`, `patches/`, `.nojekyll`, etc.)
+   `patchset-1402.bin`, `src/`, `patches/`, `.nojekyll`, etc.)
 7. **Commit changes**
 8. Va dans **Settings → Pages**
 9. **Source** : `Deploy from a branch` · **Branch** : `main` · **Folder** : `/ (root)` → **Save**
@@ -54,10 +54,10 @@ Ouvre ces URL une par une, elles doivent **toutes** afficher du contenu (pas de 
 |---|---|
 | `https://TON-PSEUDO.github.io/SISKYL-GoldHEN-Host/` | page d'accueil SISKYL |
 | `https://TON-PSEUDO.github.io/SISKYL-GoldHEN-Host/jb.html` | le host (écran « Start ») |
-| `.../afterglow.js` | ~104 Ko de JavaScript |
+| `.../afterglow.js` | ~105 Ko de JavaScript |
 | `.../kylian.bin` | 298 776 octets (payload GoldHEN) |
-| `.../patchset-1404.bin` | 641 octets (patchs noyau 14.04) |
-| `.../src/kpatches/1404.bin` | 641 octets (chemin de secours) |
+| `.../patchset-1402.bin` | 641 octets (patchs noyau 14.02) |
+| `.../src/kpatches/1402.bin` | 641 octets (chemin de secours) |
 | `.../welcome-siskyl.jpg` | l'image d'accueil |
 
 Si `jb.html` s'affiche mais que le jailbreak ne démarre pas, c'est presque toujours
@@ -83,12 +83,13 @@ Rien à faire côté PS4 : pas de manifeste à incrémenter, pas de cache à pur
 
 Message type à copier-coller :
 
-> 🔓 **SISKYL GoldHEN Host — FW 13.52 / 14.00 / 14.02 / 14.04**
+> 🔓 **SISKYL GoldHEN Host — FW 13.52 / 14.00 / 14.02**
 > Lien : `https://TON-PSEUDO.github.io/SISKYL-GoldHEN-Host/jb.html`
 > 1. Ouvre le lien dans le navigateur de ta PS4
 > 2. Clique sur **Start**
 > 3. Attends les notifications : *PS4 détectée → Noyau vérifié → Patchs appliqués → GoldHEN uploadé*
-> 4. L'écran affiche **GoldHEN v2.4b18.14 · FW 14.04**
+> 4. L'écran affiche **GoldHEN v2.4b18.14 · FW 14.02**
+> (le FW 14.04 n'a aucun exploit public : le host le refuse sans rien modifier)
 > Ne coupe pas la console pendant l'opération. Aucun fichier n'est installé sur ta console.
 
 **Astuce QR code** : génère un QR code de l'URL (n'importe quel générateur en ligne)
