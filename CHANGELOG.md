@@ -2,6 +2,20 @@
 
 ## build `sis3` — 2026-12-06 — audit & finalisation
 
+
+### Corrigé (cause racine « ça ne marche pas sur PS4 »)
+- **`jb.html` chargeait `jb.js` en `type="module"`** : le navigateur PS4 (WebKit ancien) ne supporte pas les modules ES, donc la chaîne ne s'exécutait **jamais**. Ajout d'un **bundle ES5 `jb.legacy.js`** (esbuild + Babel, cible IE11, polyfills core-js + regenerator + whatwg-fetch), chargé automatiquement quand le support modules n'est pas prouvé ou que l'User-Agent est une PS4. Validé `es-check es5`.
+- **Boucle de rechargement** : 18 rechargements en 9 s sur UA PS4. Ajout de `__fbSafeReload()` (3 rechargements max / 30 s, puis blocage + message), `LIMIT` 10 → 2, délai 100 ms → 1 500 ms, message `ECHEC` explicite.
+- **Chien de garde 120 s** : plus d'écran figé sur « Jailbreaking ».
+- **Erreurs visibles** : `window.onerror` + `unhandledrejection` affichent le message et la ligne à l'écran.
+- **Double instance de `core.js`** (`?v=29` vs `?v=28`) : deux états de leaker séparés. Unifié en `?v=29`.
+- **Script externe injecté** (`sites.super.myninja.ai/...`) retiré de `diag.html` : plus aucune dépendance réseau tierce.
+
+### Ajouté (diagnostic)
+- `diag.html` : lignes « Modules ES », « Bundle utilisé », `async/await`, `BigInt`, `Symbol`, `Proxy`, `fetch`, `WebAssembly` — permet à l'utilisateur de rapporter ce que sa console supporte réellement.
+- `jb.legacy.js` ajouté aux vérifications de fichiers et aux tests HTTP (20 ressources).
+- `tests/legacy_check.py` : test réel du chemin PS4 (bundle ES5).
+
 ### Corrigé (critique)
 - **`jb.js`** : `say()` inexistante dans le refus 14.04 → `ReferenceError` → boucle de rechargement (22 navigations / 4 s observées). Remplacée par `mark(...)`.
 - **`jb.js`** : le `finally` écrasait le refus firmware après un `return`. Ajout du drapeau `refused` + garde-fou `if (!refused) finishUI(payloadRunning)`.

@@ -37,7 +37,7 @@ def serve():
 
 def http_checks():
     import urllib.request
-    files = ["index.html", "jb.html", "diag.html", "jb.js", "afterglow.js", "core.js",
+    files = ["index.html", "jb.html", "diag.html", "jb.js", "jb.legacy.js", "afterglow.js", "core.js",
              "mem.js", "int64.js", "ps4_offsets.js", "kylian.bin",
              "patchset-1352.bin", "patchset-1400.bin", "patchset-1402.bin",
              "src/kpatches/1402.bin", "patches/1402.bin",

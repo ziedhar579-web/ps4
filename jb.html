@@ -296,6 +296,58 @@ button:focus,#run:focus,.mini:focus,.opt:focus,.hi-chip:focus{
 </head>
 <body>
 <script>
+/* --------------------------------------------------- erreurs visibles
+   Le navigateur PS4 n'affiche aucune console. Sans ce crochet, une erreur
+   de chargement ou de syntaxe laissait l'ecran fige sur "Preparing..."
+   sans explication. On remonte donc l'erreur a l'ecran, en clair. */
+window.__fbFatal = function (msg) {
+  try {
+    var m = document.getElementById('msg');
+    if (m) { m.textContent = 'ERREUR'; m.className = 'bad'; }
+    var f = document.getElementById('failMsg');
+    if (f) { f.style.display = 'block'; f.textContent = msg; }
+    var st = document.getElementById('status');
+    if (st) st.textContent = 'Erreur';
+    document.body.className = 'fail';
+    if (window.__fbNotify) window.__fbNotify('Erreur', msg, 'bad', 15000);
+  } catch (e) {}
+};
+/* ------------------------------------------------- rechargement limite
+   Plusieurs mecanismes (retry de lecture, soft-fail de la page, route-leak)
+   pouvaient appeler location.reload() : sur PS4 cela produisait une boucle
+   de 18 rechargements en 9 s, vecue comme "le host ne marche pas".
+   Budget : 3 rechargements max par 30 s. Au-dela on arrete et on explique. */
+window.__fbSafeReload = function (why) {
+  var now = Date.now();
+  var arr = [];
+  try { arr = JSON.parse(sessionStorage.getItem('fb_reloads') || '[]'); } catch (e) { arr = []; }
+  var kept = [];
+  for (var i = 0; i < arr.length; i++) { if (now - arr[i] < 30000) kept.push(arr[i]); }
+  if (kept.length >= 3) {
+    try { sessionStorage.setItem('fb_no_reload', '1'); } catch (e) {}
+    window.__fbFatal("La chaine a echoue plusieurs fois d'affilee (" + (why || 'echec') +
+      "). Rechargement automatique arrete. Eteins completement la console, rallume-la, puis relance ce lien.");
+    return false;
+  }
+  kept.push(now);
+  try { sessionStorage.setItem('fb_reloads', JSON.stringify(kept)); } catch (e) {}
+  try { location.reload(); } catch (e) {}
+  return true;
+};
+window.__fbReloadBlocked = function () {
+  try { return sessionStorage.getItem('fb_no_reload') === '1'; } catch (e) { return false; }
+};
+window.onerror = function (message, source, line, col, err) {
+  var txt = (err && err.message) ? err.message : String(message || 'erreur inconnue');
+  window.__fbFatal('Erreur JavaScript : ' + txt + (line ? ' (ligne ' + line + ')' : ''));
+  return false;
+};
+window.addEventListener('unhandledrejection', function (ev) {
+  var r = ev && ev.reason;
+  window.__fbFatal('Promesse rejetee : ' + ((r && r.message) ? r.message : String(r)));
+});
+</script>
+<script>
 /* ---------------------------------------------------------------- toasts
    PS4-style on-screen notifications. Everything the chain does that the
    player should actually see lands here: firmware detected, kernel stage
@@ -510,7 +562,10 @@ window.jailbreakSuccess = function () {
   var IPKEY = 'ps4jb-ip';
   var autoTimer = 0;
   function autoEnabled() { try { return localStorage.getItem(AUTOKEY) === '1'; } catch (e) { return false; } }
-  var LIMIT = 10;
+  /* 10 rechargements automatiques martelaient la console (8 en 3 s mesures
+     sur Chromium) et donnaient l'impression que le host ne marchait pas.
+     2 essais suffisent : au-dela, on affiche l'echec et on laisse la main. */
+  var LIMIT = 2;
   var starting = false;
   var elapsedTimer = 0;
   var elapsedStart = 0;
@@ -1047,9 +1102,22 @@ window.jailbreakSuccess = function () {
     if (statusEl) statusEl.textContent = 'Preparing...';
     /* Timer starts only when the real jailbreak chain begins (__fbStartElapsed). */
     detectInfo();
+    /* Le navigateur PS4 (WebKit ancien) ne supporte pas les modules ES,
+       ni async/await, ni padStart. On charge donc un bundle ES5 classique
+       (jb.legacy.js) des que le moteur ne prouve pas le support modules.
+       Les navigateurs modernes gardent les modules, plus legers a parser. */
+    var canModule = false;
+    try {
+      var probe = document.createElement('script');
+      canModule = ('noModule' in probe) && (typeof Promise === 'function');
+    } catch (eMod) { canModule = false; }
+    var isPS4 = /PlayStation\s*4/i.test(navigator.userAgent || '');
+    var forceLegacy = false;
+    try { forceLegacy = new RegExp('[?&]legacyjs=1').test(location.search); } catch (eF) {}
+    var useLegacy = forceLegacy || isPS4 || !canModule;
     var s = document.createElement('script');
-    s.type = 'module';
-    s.src = './jb.js?v=sis3';
+    s.type = useLegacy ? 'text/javascript' : 'module';
+    s.src = useLegacy ? './jb.legacy.js?v=sis3' : './jb.js?v=sis3';
     s.onerror = function () {
       starting = false;
       freezeElapsed();
@@ -1125,14 +1193,32 @@ window.jailbreakSuccess = function () {
         var bb = document.getElementById('run');
         if (bb) { bb.disabled = false; applyRetryStyle(); }
       } catch (e) {}
+      try {
+        var mm = document.getElementById('msg');
+        if (mm) { mm.textContent = 'ECHEC'; mm.className = 'bad'; }
+        var ff = document.getElementById('failMsg');
+        if (ff) {
+          ff.style.display = 'block';
+          ff.textContent = "La chaine n'a pas abouti apres " + LIMIT + " essais. " +
+            "Redemarre la console (eteindre completement, pas de veille), " +
+            "puis relance ce lien. Si l'echec se repete, note le message affiche.";
+        }
+        var st2 = document.getElementById('status');
+        if (st2) st2.textContent = 'Echec';
+      } catch (e2) {}
+      if (window.__fbNotify) {
+        window.__fbNotify('Echec', 'Redemarre la console puis relance le host.', 'bad', 15000);
+      }
       return;
     }
     /* Only log the final give-up - intermediate auto-retries clutter Recent. */
     if (statusEl) statusEl.textContent = 'Retrying (' + n + '/' + LIMIT + ')...';
     /* Same short gap as origin/master (repo almost lands first try). */
+    /* 1,5 s : le joueur voit le message avant le rechargement, et la console
+       ne boucle plus plusieurs fois par seconde. */
     setTimeout(function () {
-      try { location.reload(); } catch (e) {}
-    }, 100);
+      if (window.__fbSafeReload) { window.__fbSafeReload('soft-fail'); } else { try { location.reload(); } catch (e) {} }
+    }, 1500);
   };
 
   window.__fbOnDone = function () {
@@ -1200,7 +1286,31 @@ window.jailbreakSuccess = function () {
     new MutationObserver(hide).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
-  if (wasStarted() && document.body.className.indexOf('done') < 0 && document.body.className.indexOf('welcome') < 0) {
+  /* Chien de garde : si la chaine reste bloquee sur "Jailbreaking" sans
+     jamais rendre la main, on affiche un etat clair au lieu d'un ecran fige. */
+  var __fbWatch = 0;
+  function __fbArmWatch() {
+    if (__fbWatch) { clearTimeout(__fbWatch); }
+    __fbWatch = setTimeout(function () {
+      var c = document.body.className || '';
+      if (c.indexOf('running') >= 0) {
+        window.__fbFatal("Aucun resultat apres 120 s. La chaine est bloquee sur cette console. " +
+          "Redemarre la console et reessaie ; si cela se reproduit, le firmware n'est pas exploitable par ce host.");
+      }
+    }, 120000);
+  }
+  try {
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(function () {
+        if (document.body.className.indexOf('running') >= 0) __fbArmWatch();
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  } catch (eW) {}
+
+  if (window.__fbReloadBlocked && window.__fbReloadBlocked()) {
+    document.body.className = 'fail';
+    window.__fbFatal("Rechargement automatique desactive apres plusieurs echecs. Eteins completement la console, rallume-la, puis relance ce lien.");
+  } else if (wasStarted() && document.body.className.indexOf('done') < 0 && document.body.className.indexOf('welcome') < 0) {
     applyRetryStyle();
     setTimeout(function () { startOnce(); }, 250);
   } else if (autoEnabled()) {

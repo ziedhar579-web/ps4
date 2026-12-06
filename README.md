@@ -1,6 +1,17 @@
 # SISKYL · PS4 GoldHEN Host — 13.52 / 14.00 / 14.02
 
 
+## Compatibilite navigateur PS4 — important
+
+Le navigateur de la PS4 est un WebKit ancien : il **ne supporte pas les modules ES**.
+Le host charge donc automatiquement un bundle **ES5** (`jb.legacy.js`) quand le moteur
+ne prouve pas le support modules, et garde `jb.js` (modules) sur les navigateurs modernes.
+Si une erreur survient, elle s'affiche desormais a l'ecran (le navigateur PS4 n'a pas de console).
+
+Pour verifier ce que ta console supporte : ouvre [`diag.html`](diag.html) dans le
+navigateur de la PS4 et regarde les lignes *Modules ES*, *Bundle utilise*, *BigInt*,
+*Symbol*, *Proxy*.
+
 ## Build `sis3` — audit & finalisation
 
 Le navigateur PS4 garde les fichiers `.js` et `.bin` en cache tres longtemps.

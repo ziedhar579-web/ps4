@@ -36,6 +36,11 @@
       "err": ""
     },
     {
+      "file": "jb.legacy.js",
+      "ok": true,
+      "err": ""
+    },
+    {
       "file": "mem.js",
       "ok": true,
       "err": ""
@@ -61,19 +66,25 @@
     {
       "file": "jb.html",
       "status": 200,
-      "bytes": 49011,
+      "bytes": 54686,
       "ok": true
     },
     {
       "file": "diag.html",
       "status": 200,
-      "bytes": 9792,
+      "bytes": 10924,
       "ok": true
     },
     {
       "file": "jb.js",
       "status": 200,
-      "bytes": 147311,
+      "bytes": 147595,
+      "ok": true
+    },
+    {
+      "file": "jb.legacy.js",
+      "status": 200,
+      "bytes": 781996,
       "ok": true
     },
     {
@@ -157,7 +168,7 @@
     {
       "file": "README.md",
       "status": 200,
-      "bytes": 7341,
+      "bytes": 7738,
       "ok": true
     },
     {

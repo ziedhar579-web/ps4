@@ -156,6 +156,50 @@ Création de `diag.html`, page **lecture seule** (voir §5).
 
 ---
 
+## 2 bis. Cause racine du « ça ne marche pas sur PlayStation » — trouvée et corrigée
+
+**Symptôme rapporté :** le lien s'ouvre sur PS4, mais le host ne fait rien.
+
+**Cause réelle, vérifiée dans le code :** `jb.html` chargeait la chaîne avec
+
+```js
+s.type = 'module';
+s.src  = './jb.js?v=sis3';
+```
+
+`jb.js` est un module ES qui utilise `import`, `async/await`, `padStart`, `URLSearchParams` et `import()` dynamique. Le navigateur de la PS4 est un WebKit ancien qui **ne supporte pas les modules ES** : le script n'était donc **jamais exécuté**. Aucune erreur visible (le navigateur PS4 n'a pas de console), écran figé sur « Preparing… ». C'est exactement le comportement décrit par l'utilisateur.
+
+**Correction apportée :**
+
+1. **Bundle ES5 autonome** `jb.legacy.js` (782 Ko) généré par esbuild + Babel (`@babel/preset-env`, cible IE11), avec polyfills ciblés (`core-js` : Promise, Map/Set, `padStart`, `URLSearchParams`, `Array.from`, `Object.assign`…, `regenerator-runtime`, `whatwg-fetch` pour `fetch` en XHR, `globalThis`).
+   - Les littéraux BigInt (`0xffffffffn`) ont été convertis en `BigInt("0xffffffff")` pour rester parsables en ES5.
+   - `Symbol`, `Proxy` et `BigInt` ne sont **pas** polyfillés : l'exploit WebKit les exige nativement et les vérifie lui-même (`typeof BigInt !== "function"`). Un faux Symbol casserait l'exploit.
+   - Validé par `es-check es5` : **aucune erreur de version ES**.
+2. **Détection à l'exécution** dans `jb.html` : si le moteur ne prouve pas le support modules (`'noModule' in script`) ou si l'User-Agent est une PS4, le host charge `jb.legacy.js` en script classique ; sinon il garde `jb.js` (modules, plus léger).
+3. **Erreurs visibles** : `window.onerror` + `unhandledrejection` affichent désormais le message à l'écran (`ERREUR` + texte + ligne). Le navigateur PS4 n'ayant pas de console, c'était indispensable pour diagnostiquer.
+4. **Diagnostic enrichi** : `diag.html` affiche « Modules ES : supportés / NON supportés », « Bundle utilisé : jb.js / jb.legacy.js », et la présence de `BigInt`, `Symbol`, `Proxy`, `fetch`, `WebAssembly`. L'utilisateur peut ainsi rapporter précisément ce que sa console supporte.
+
+**Preuve de non-régression :** avec un User-Agent PS4, seuls `jb.legacy.js` est demandé (aucun `jb.js`, aucun 404) ; la page détecte « PlayStation 4 », le firmware 13.52, la chaîne Afterglow, et affiche la notification « PlayStation 4 détectée ». En User-Agent desktop, les modules `jb.js` + `core.js` + `mem.js` + `int64.js` + `ps4_offsets.js` sont chargés normalement.
+
+### 2 bis.1 Boucle de rechargement — corrigée
+
+Trois mécanismes indépendants appelaient `location.reload()` (retry de lecture dans `jb.js`, soft-fail de la page, route-leak). Mesuré : **18 rechargements en 9 s** avec un User-Agent PS4, et **8 en 3 s** en desktop — la console semblait « ne pas marcher » et martelait le réseau.
+
+Corrections :
+- `window.__fbSafeReload(why)` : budget de **3 rechargements max par 30 s**, compteur en `sessionStorage`. Au-delà, le rechargement est **bloqué** et un message explique qu'il faut éteindre complètement la console.
+- Tous les `location.reload()` de `jb.js` et `jb.html` passent par ce garde-fou.
+- `LIMIT` des auto-retries de la page ramené de **10 à 2**, délai de rechargement porté de 100 ms à **1 500 ms** (le joueur voit le message).
+- Au-delà de la limite : `#msg = ECHEC`, message détaillé, toast, bouton rendu au joueur.
+- **Chien de garde 120 s** : si la chaîne reste sur « running » sans rendre la main, un message clair s'affiche au lieu d'un écran figé.
+
+**Preuve après correction :** 3 chargements réels en 9 s (au lieu de 18), puis arrêt propre.
+
+### 2 bis.2 Double instance de `core.js` — corrigée
+
+`jb.js` importait `core.js?v=29` tandis que `mem.js` importait `core.js?v=28`. Deux URL différentes = **deux instances de module distinctes**, donc deux états de leaker séparés. Unifié en `?v=29` : une seule instance partagée.
+
+---
+
 ## 3. Points examinés et volontairement NON modifiés
 
 | Élément | Pourquoi il reste tel quel |

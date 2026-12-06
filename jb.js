@@ -744,9 +744,10 @@ let allDone = false,
       mark("AUTO-RELOAD", "why=" + why + " reload=" + (n + 1) + "/" + RETRY_MAX);
       setTimeout(() => {
         try {
-          location.reload();
+          if (typeof window.__fbSafeReload === "function") window.__fbSafeReload("read-retry");
+          else location.reload();
         } catch (e) {}
-      }, 200);
+      }, 400);
       return true;
     };
     if (retryCount() > 0)
@@ -1419,7 +1420,12 @@ let allDone = false,
               if (kn < 2) {
                 try { sessionStorage.setItem("kv-kbase-retry", String(kn + 1)); } catch (e) {}
                 mark("KV-RETRY", "route-leak found no kernel pointers; page reload " + (kn + 1) + "/2 -- if it keeps failing, FULL power off the console");
-                setTimeout(() => { try { location.reload(); } catch (e) {} }, 600);
+                setTimeout(() => {
+                  try {
+                    if (typeof window.__fbSafeReload === "function") window.__fbSafeReload("route-leak");
+                    else location.reload();
+                  } catch (e) {}
+                }, 600);
                 return;
               }
               try { sessionStorage.removeItem("kv-kbase-retry"); } catch (e) {}

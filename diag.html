@@ -41,7 +41,6 @@ button.ghost{background:transparent;color:#ffc94a;border:2px solid #5a4a1e}
   tr{display:block;border-bottom:1px solid rgba(255,255,255,.07);padding:.35rem 0}
 }
 </style>
-<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
 </head>
 <body>
 <h1>SISKYL &middot; Diagnostic navigateur</h1>
@@ -113,6 +112,7 @@ Elle sert uniquement &agrave; v&eacute;rifier que le navigateur et les fichiers 
   var FILES = [
     ["jb.html", 40000],
     ["jb.js", 100000],
+    ["jb.legacy.js", 500000],
     ["afterglow.js", 80000],
     ["core.js", 30000],
     ["mem.js", 15000],
@@ -143,6 +143,17 @@ Elle sert uniquement &agrave; v&eacute;rifier que le navigateur et les fichiers 
     row(t, "localStorage", probeStore("localStorage"), "ok");
     row(t, "sessionStorage", probeStore("sessionStorage"), "ok");
     row(t, "HTTPS", location.protocol === "https:" ? "oui" : "non", location.protocol === "https:" ? "ok" : "warn");
+    /* Capacites qui determinent le chemin de chargement du host. */
+    var modOk = false;
+    try { modOk = ("noModule" in document.createElement("script")); } catch (eM) { modOk = false; }
+    row(t, "Modules ES", modOk ? "supportes" : "NON supportes", modOk ? "ok" : "warn");
+    row(t, "Bundle utilise par le host", modOk ? "jb.js (modules)" : "jb.legacy.js (ES5)", "ok");
+    row(t, "async / await", (function () { try { new Function("return (async function(){})"); return "supporte"; } catch (eA) { return "NON supporte"; } })(), "warn");
+    row(t, "BigInt", typeof BigInt === "function" ? "disponible" : "ABSENT (exploit impossible)", typeof BigInt === "function" ? "ok" : "bad");
+    row(t, "Symbol", typeof Symbol === "function" ? "disponible" : "ABSENT (exploit impossible)", typeof Symbol === "function" ? "ok" : "bad");
+    row(t, "Proxy", typeof Proxy === "function" ? "disponible" : "ABSENT (exploit impossible)", typeof Proxy === "function" ? "ok" : "bad");
+    row(t, "fetch", typeof fetch === "function" ? "disponible" : "ABSENT", typeof fetch === "function" ? "ok" : "bad");
+    row(t, "WebAssembly", typeof WebAssembly === "object" ? "disponible" : "absent", "warn");
   }
   function probeStore(name) {
     try {

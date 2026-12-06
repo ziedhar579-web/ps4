@@ -37,6 +37,7 @@
 | jb.html | 200 | 48 424 |
 | diag.html | 200 | 9 792 |
 | jb.js | 200 | 147 311 |
+| jb.legacy.js | 200 | 781 996 |
 | afterglow.js | 200 | 106 075 |
 | core.js | 200 | 44 295 |
 | mem.js | 200 | 26 858 |
@@ -53,7 +54,7 @@
 | README.md | 200 | 7 341 |
 | .nojekyll | 200 | 0 (normal) |
 
-**19/19 en 200.**
+**20/20 en 200.**
 
 ---
 
@@ -113,6 +114,24 @@ Chaque test ouvre `jb.html` avec un User-Agent PS4 portant le firmware indiqué,
 **5/5 OK.** Aucune boucle de rechargement sur les refus (correctif `refused` vérifié).
 
 > Note : « running » signifie que la chaîne a **démarré** dans le navigateur de test, pas qu'un jailbreak a réussi. Aucune console PS4 n'était connectée ; le test ne prétend pas à un résultat noyau.
+
+---
+
+## 6 bis. Chemin PS4 réel (bundle ES5)
+
+Test avec User-Agent `PlayStation 4 13.52` / `14.02` / `14.04` : le host doit charger **`jb.legacy.js`** (script classique) et non `jb.js` (modules).
+
+| UA | Scripts demandés | Détection | `#msg` | `body` | pageerror | 4xx |
+|---|---|---|---|---|---|---|
+| PS4 13.52 | `jb.legacy.js` uniquement | PS4 + FW 13.52 + chaîne Afterglow | Prêt | running | aucun | aucun |
+| PS4 14.02 | `jb.legacy.js` uniquement | PS4 + FW 14.02 | Prêt | running | aucun | aucun |
+| PS4 14.04 | `jb.legacy.js` uniquement | PS4 + FW 14.04 | NON PRIS EN CHARGE | fail | aucun | aucun |
+
+Contrôle inverse (desktop, sans UA PS4) : `jb.js` + `core.js` + `mem.js` + `int64.js` + `ps4_offsets.js` sont chargés en modules — le bundle ES5 n'est pas utilisé.
+
+**Boucle de rechargement** : avant correctif, 18 rechargements en 9 s (UA PS4) ; après correctif, **3 chargements réels** puis arrêt propre avec message.
+
+**Validation syntaxique du bundle** : `es-check es5 jb.legacy.js` → *« there were no ES version matching errors »*.
 
 ---
 
