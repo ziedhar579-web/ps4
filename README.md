@@ -1,13 +1,19 @@
 # SISKYL · PS4 GoldHEN Host — 13.52 / 14.00 / 14.02 / **14.04**
 
-## 🔗 Lien à partager (GitHub Pages)
+## 🔗 Lien à partager (GitHub Pages) — version courte
 
 ```
-https://ziedhar579-web.github.io/SISKYL-GoldHEN-Host/jb.html
+https://ziedhar579-web.github.io/ps4/
 ```
 
-Ouvre ce lien directement dans le navigateur de la PS4 → **Start**. Rien à installer,
-aucun PC allumé, aucun DNS à configurer. Le site est en HTTPS et à jour.
+**C'est le seul lien à donner.** Il redirige automatiquement vers le host (`jb.html`).
+Ouvre-le dans le navigateur de la PS4 → **Start**. Rien à installer, aucun PC allumé,
+aucun DNS à configurer. HTTPS, à jour, accessible partout.
+
+QR code prêt pour tes vidéos / miniatures : [`qr-code.png`](qr-code.png)
+
+Lien long (équivalent, si tu préfères) :
+`https://ziedhar579-web.github.io/SISKYL-GoldHEN-Host/jb.html`
 
 Host web complet, prêt à lancer, pour jailbreak PS4 puis chargement de **GoldHEN**.
 Copie autonome du host `siskyl-gold-host.base44.app/host/jb`, débarrassée de tout ce
