@@ -1,6 +1,6 @@
 import { establishPrimitive } from "./core.js?v=29";
-import { installWindowP, pairStatus } from "./mem.js?v=sis3";
-import { int64 } from "./int64.js?v=sis3";
+import { installWindowP, pairStatus } from "./mem.js?v=sis4";
+import { int64 } from "./int64.js?v=sis4";
 import { offsetsFor, PS4 } from "./ps4_offsets.js?v=5";
 
 const outEl = document.getElementById("out");
@@ -192,7 +192,10 @@ function notify(title, body, kind, ms) {
   } catch (e) {}
 }
 function finishUI(ok, reason) {
-  if (SHOW_LOG || !document.body) return;
+  /* BUG CORRIGE : avec ?log=1, SHOW_LOG est vrai et cette fonction sortait
+     immediatement -- l'ecran ne montrait donc jamais l'echec. On ne bloque
+     plus que si le document n'existe pas encore. */
+  if (!document.body) return;
   if (ok) {
     notify("GoldHEN chargé", "Noyau ouvert, payload en cours d'exécution.", "ok", 8000);
     try {
@@ -228,23 +231,49 @@ function finishUI(ok, reason) {
       if (mr) { mr.textContent = "NON PRIS EN CHARGE"; mr.className = "bad"; }
       var fr = document.getElementById("failMsg");
       if (fr) {
-        fr.textContent = "Aucune ecriture n'a ete faite. Firmwares supportes : 13.52, 14.00, 14.02.";
+        fr.textContent = (String(__fbLastFw) === "14.04")
+          ? "FW 14.04 : aucun exploit public n'existe, ni userland ni noyau. " +
+            "Slopkit et Afterglow ont ete corriges par Sony dans cette revision. " +
+            "Aucune ecriture n'a ete faite sur la console. " +
+            "Il n'y a rien a corriger dans ce host : attends un exploit public, " +
+            "ou utilise une console en 13.52 / 14.00 / 14.02."
+          : "Aucune ecriture n'a ete faite. Firmwares supportes : 13.52, 14.00, 14.02.";
         fr.style.display = "block";
       }
       var br = document.getElementById("run");
       if (br) { br.disabled = false; }
       if (typeof window.__fbShowRetry === "function") window.__fbShowRetry();
+      /* __fbShowRetry -> detectInfo() reecrit #status ("Almost done").
+         On le remet apres, sinon l'ecran d'un FW refuse affiche un faux
+         "Almost done" alors que rien n'a demarre. */
+      var sr = document.getElementById("status");
+      if (sr) { sr.textContent = "Non pris en charge"; sr.style.display = ""; }
     } catch (eR) {}
   } else {
+    /* ECHEC REEL : avant, on remettait l'ecran a "Pret" sans un mot, ce qui
+       donnait l'impression que le host "ne demarrait pas". On affiche
+       maintenant l'echec, la raison et la marche a suivre. */
+    document.body.className = "fail";
+    try {
+      var mf = document.getElementById("msg");
+      if (mf) { mf.textContent = "ECHEC"; mf.className = "bad"; }
+      var stf = document.getElementById("status");
+      if (stf) { stf.textContent = "Echec"; stf.style.display = ""; }
+    } catch (eM) {}
     try {
       var f0 = document.getElementById("failMsg");
-      if (f0) f0.textContent = "Jailbreak failed - refresh the page and try again";
+      if (f0) {
+        f0.textContent =
+          "La chaine s'est arretee avant le noyau. " +
+          "Eteins completement la console (pas de veille), rallume-la, puis relance ce lien. " +
+          "Si l'echec se repete, ouvre diag.html sur la console et envoie le rapport.";
+        f0.style.display = "block";
+      }
     } catch (eF) {}
-    notify("Jailbreak échoué", "Nouvelle tentative automatique en cours…", "bad", 7000);
+    notify("Echec", "La chaine n'a pas atteint le noyau. Redemarre la console puis relance.", "bad", 12000);
     try {
       if (typeof window.__fbResetProgress === "function") window.__fbResetProgress();
     } catch (e) {}
-    document.body.className = "";
     try {
       var b = document.getElementById("run");
       if (b) b.disabled = false;
@@ -252,13 +281,8 @@ function finishUI(ok, reason) {
     try {
       if (typeof window.__fbShowRetry === "function") window.__fbShowRetry();
     } catch (e) {}
-    try {
-      var st = document.getElementById("status");
-      if (st) { st.textContent = ""; st.style.display = "none"; }
-    } catch (e) {}
-    try {
-      if (typeof window.__fbOnSoftFail === "function") window.__fbOnSoftFail();
-    } catch (e) {}
+    /* Pas de rechargement automatique ici : la chaine a deja fait ses
+       3 tentatives internes. Recharger ne fait que marteler la console. */
   }
 }
 function mark(tag, detail, synchronous = false) {
@@ -327,12 +351,21 @@ function trace(tag, detail) {
   if (VERBOSE) mark(tag, detail);
   else post(tag, detail);
 }
+/* Firmware courant, memorise au niveau module : finishUI() en a besoin mais
+   ne peut pas voir le `fwKey` local de la chaine (portee differente). */
+var __fbLastFw = "";
+
+function setStatusText(t) {
+  try {
+    var s = document.getElementById("status");
+    if (s) { s.textContent = t; s.style.display = ""; }
+  } catch (e) {}
+}
 function state(t, c) {
   if (stateEl) {
     stateEl.textContent = t;
     stateEl.className = c || "";
-  }
-  try {
+  }  try {
     if (typeof window.__fbProgress === "function") {
       var label = "Preparing";
       var pct = 35;
@@ -473,20 +506,27 @@ let allDone = false,
       return;
     }
     const fwKey = key || "unknown";
+    __fbLastFw = fwKey;
     try { if (typeof window.__fbSetFw === "function") window.__fbSetFw(key || ""); } catch (e) {}
 
     /* VERITE TECHNIQUE : 14.04 n'a aucun exploit public (userland ni kernel).
        On refuse tout de suite, avant la moindre etape, pour ne pas laisser
        croire que quelque chose est en cours. */
     const NO_PUBLIC_EXPLOIT = {
-      "14.04": "Aucun exploit public pour le FW 14.04. Sony a corrige Slopkit et Afterglow. Rien n'a ete modifie sur la console.",
+      "14.04":
+        "FW 14.04 : aucun exploit public, ni userland ni noyau. " +
+        "Slopkit et Afterglow ont ete corriges dans cette revision. " +
+        "Aucune ecriture n'a ete faite sur la console. " +
+        "Source : consolemods.org/wiki/PS4:Exploit_Chart (rev. 99087).",
     };
     if (NO_PUBLIC_EXPLOIT[fwKey] && params.get("force") !== "1") {
       state("firmware " + fwKey + " non supporte", "bad");
+      setStatusText("Non pris en charge");
       mark("FIRMWARE", "UNSUPPORTED " + fwKey);
       notify("Firmware " + fwKey + " non supporte", NO_PUBLIC_EXPLOIT[fwKey], "bad", 15000);
       mark("FIRMWARE", fwKey + " : " + NO_PUBLIC_EXPLOIT[fwKey]);
       mark("FIRMWARE", "supported=13.52,14.00,14.02");
+      mark("FIRMWARE", "14.04 : rien a tenter, le host ne fera aucune ecriture");
       allDone = true;
       refused = true;
       finishUI(false, "refuse");
@@ -507,6 +547,7 @@ let allDone = false,
         : "Navigateur non-PS4 detecte : rien a exploiter ici. " +
           "Ouvre ce lien dans le navigateur de la PS4 (13.52 / 14.00 / 14.02).";
       state("firmware " + fwKey + " non pris en charge", "bad");
+      setStatusText("Non pris en charge");
       mark("FIRMWARE", "NOT-SHIPPED " + fwKey);
       notify("Firmware " + fwKey + " non pris en charge", why, "bad", 12000);
       mark("FIRMWARE", why);
@@ -1331,6 +1372,42 @@ let allDone = false,
           mark("AFTERGLOW-SKIP", "session flag ignored -- kernel state is re-verified by the chain");
         }
       } catch (e) {}
+      /* ---- preflight : les fichiers doivent VRAIMENT exister ----
+         Avant ce controle, 13.52 pointait vers "hen.bin" (absent du depot) :
+         la chaine partait sur un 404 au milieu du parcours et l'ecran restait
+         bloque sans explication. On verifie donc, avant toute ecriture, que le
+         payload et le patch set repondent en 200. */
+      try {
+        const need = [PAYLOAD_FILE, "patchset-" + fwKey.replace(".", "") + ".bin"];
+        const missing = [];
+        for (let i = 0; i < need.length; i++) {
+          const f = need[i];
+          let okFile = false;
+          try {
+            const r = await fetch("./" + f + "?_pre=" + Date.now(), { cache: "no-store" });
+            okFile = !!(r && r.ok);
+          } catch (eF) {
+            okFile = false;
+          }
+          if (!okFile) missing.push(f);
+          mark("PREFLIGHT", f + (okFile ? " ok" : " ABSENT"));
+        }
+        if (missing.length) {
+          const msg2 =
+            "Fichier(s) manquant(s) sur le host : " + missing.join(", ") +
+            ". Rien n'a ete tente sur la console.";
+          state("fichiers manquants", "bad");
+          mark("PREFLIGHT-FAIL", msg2);
+          notify("Fichiers manquants", msg2, "bad", 15000);
+          allDone = true;
+          refused = true;
+          finishUI(false, "refuse");
+          return;
+        }
+      } catch (eP) {
+        mark("PREFLIGHT", "controle impossible: " + (eP && eP.message));
+      }
+
       mark("AFTERGLOW", "fw=" + fwKey + " payload=" + PAYLOAD_FILE);
       notify("Noyau " + fwKey, "Étape noyau Afterglow lancée (WebKit + kernel).", "ok", 6000);
       state("afterglow (" + fwKey + ")...", "warn");
@@ -1344,7 +1421,7 @@ let allDone = false,
       if (!params.has("mode")) params.set("mode", "goldhen");
       let agOk = false, agRan = false;
       try {
-        const ag = await import("./afterglow.js?v=sis3");
+        const ag = await import("./afterglow.js?v=sis4");
         const agCtx = {
           p: p,
           callAddr: callAddr,
@@ -4780,14 +4857,19 @@ const pid = sc(SYS.getpid).i32;
     try {
       /* soft-fail: finishUI(false) returns to Start; no restart prompt */
     } catch (eA) {}
-    mark(
-      "PROOF-SUMMARY-FINAL",
-      "pass=" +
-        passCount +
-        " fail=" +
-        failCount +
-        (allDone ? "" : "  INCOMPLETE"),
-    );
+    /* Ne pas emettre PROOF-SUMMARY-FINAL quand on a refuse : son tag
+       contient "FINAL", ce qui faisait afficher un faux "Almost done" sur
+       l'ecran d'un firmware non supporte. */
+    if (!refused) {
+      mark(
+        "PROOF-SUMMARY-FINAL",
+        "pass=" +
+          passCount +
+          " fail=" +
+          failCount +
+          (allDone ? "" : "  INCOMPLETE"),
+      );
+    }
     try {
       /* Le finally s'execute meme apres un `return` : sans ce garde-fou il
          ecrasait le refus firmware par un finishUI(false) qui declenchait en

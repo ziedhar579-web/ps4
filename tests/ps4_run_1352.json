@@ -1,0 +1,26 @@
+{
+  "fw": "13.52",
+  "ua": "Mozilla/5.0 (PlayStation 4 13.52) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+  "state": {
+    "bodyClass": "fail",
+    "msg": "ECHEC",
+    "status": "Echec",
+    "failMsg": "La chaine s'est arretee avant le noyau. Eteins completement la console (pas de veille), rallume-la, puis relance ce lien. Si l'echec se repete, ouvre diag.html sur la console et envoie le rapport.",
+    "buildTag": "sis4",
+    "hasFbNotify": "function",
+    "hasFbFatal": "function",
+    "legacyLoaded": "undefined",
+    "scripts": [
+      "inline",
+      "inline",
+      "inline",
+      "inline",
+      "jb.legacy.js?v=sis4"
+    ],
+    "log": null,
+    "logEl": null
+  },
+  "pageerrors": [],
+  "requestfailed": [],
+  "console": []
+}

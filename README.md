@@ -12,7 +12,7 @@ Pour verifier ce que ta console supporte : ouvre [`diag.html`](diag.html) dans l
 navigateur de la PS4 et regarde les lignes *Modules ES*, *Bundle utilise*, *BigInt*,
 *Symbol*, *Proxy*.
 
-## Build `sis3` — audit & finalisation
+## Build `sis4` — audit & finalisation
 
 Le navigateur PS4 garde les fichiers `.js` et `.bin` en cache tres longtemps.
 Cela pouvait relancer **l'ancien** `afterglow.js` (celui qui aliasait 14.02 sur
@@ -34,6 +34,17 @@ Corrige dans ce build :
 - Documentation complete : [`AUDIT.md`](AUDIT.md), [`CHANGELOG.md`](CHANGELOG.md),
   [`TESTS.md`](TESTS.md).
 
+
+## Si ca ne demarre pas : `trace.html`
+
+Ouvre **`trace.html`** dans le navigateur de la PS4 (meme dossier que `jb.html`).
+La page ne modifie rien : elle lit les capacites du moteur, verifie que chaque
+fichier du host se telecharge, puis execute le primitif WebKit et affiche un
+journal etape par etape. Le bouton **Copier le rapport** met ce journal dans le
+presse-papiers.
+
+C'est le seul moyen honnete de savoir ou la chaine s'arrete sur une console
+donnee : aucun test hors console ne peut le dire a ta place.
 
 ## 🔗 Lien à partager (version courte)
 

@@ -1,0 +1,26 @@
+{
+  "fw": "14.04",
+  "ua": "Mozilla/5.0 (PlayStation 4 14.04) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+  "state": {
+    "bodyClass": "fail",
+    "msg": "NON PRIS EN CHARGE",
+    "status": "Non pris en charge",
+    "failMsg": "FW 14.04 : aucun exploit public n'existe, ni userland ni noyau. Slopkit et Afterglow ont ete corriges par Sony dans cette revision. Aucune ecriture n'a ete faite sur la console. Il n'y a rien a corriger dans ce host : attends un exploit public, ou utilise une console en 13.52 / 14.00 / 14.02.",
+    "buildTag": "sis4",
+    "hasFbNotify": "function",
+    "hasFbFatal": "function",
+    "legacyLoaded": "undefined",
+    "scripts": [
+      "inline",
+      "inline",
+      "inline",
+      "inline",
+      "jb.legacy.js?v=sis4"
+    ],
+    "log": null,
+    "logEl": null
+  },
+  "pageerrors": [],
+  "requestfailed": [],
+  "console": []
+}

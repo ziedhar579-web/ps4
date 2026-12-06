@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SISKYL · Trace PS4 (lecture seule)</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#0b0b0b;color:#e8dcc0;
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  body{padding:1.2rem 1.4rem 3rem;font-size:17px;line-height:1.45}
+  h1{margin:.2rem 0 .1rem;font-size:1.5rem;color:#ffc94a;letter-spacing:.5px}
+  .sub{color:#c9b98f;font-size:.9rem;margin:0 0 1rem}
+  .card{background:#121212;border:1px solid #5a4a1e;border-radius:14px;
+    padding:.9rem 1rem;margin:0 0 .8rem}
+  .card h2{margin:0 0 .55rem;font-size:.95rem;color:#ffc94a;
+    text-transform:uppercase;letter-spacing:1.2px}
+  .step{display:flex;align-items:flex-start;gap:.6rem;padding:.28rem 0;
+    border-bottom:1px solid rgba(255,255,255,.06);font-size:.95rem}
+  .step:last-child{border-bottom:0}
+  .tag{flex:0 0 auto;min-width:2.1rem;font-weight:900;text-align:center;
+    border-radius:6px;padding:.05rem .35rem;font-size:.8rem}
+  .ok .tag{background:#1f3d1f;color:#7dff7d}
+  .bad .tag{background:#4a1a1a;color:#ff8a8a}
+  .warn .tag{background:#4a3d10;color:#ffd76a}
+  .idle .tag{background:#262626;color:#9a9a9a}
+  .k{font-weight:800;color:#fff}
+  .v{color:#c9b98f;word-break:break-word;font-size:.86rem}
+  button{font:inherit;font-weight:900;cursor:pointer;color:#0b0b0b;
+    background:#ffc94a;border:0;border-radius:999px;padding:.75rem 1.7rem;
+    margin:.3rem .4rem .3rem 0;font-size:1rem}
+  button:focus{outline:3px solid #fff;outline-offset:3px}
+  button.ghost{background:transparent;color:#ffc94a;border:2px solid #5a4a1e}
+  #verdict{font-size:1.15rem;font-weight:900;padding:.8rem 1rem;border-radius:12px;
+    background:#241d08;border:1px solid #5a4a1e;margin:0 0 .9rem}
+  #verdict.ok{background:#12240f;border-color:#2f6b2f;color:#9dff9d}
+  #verdict.bad{background:#2a0f0f;border-color:#6b2f2f;color:#ffb0b0}
+  pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem;
+    background:#000;border:1px solid #333;border-radius:8px;padding:.6rem;
+    max-height:14rem;overflow:auto;margin:.4rem 0 0;color:#bfe0bf}
+  a{color:#ffc94a}
+</style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<h1>SISKYL &middot; Trace PS4</h1>
+<p class="sub">Page de diagnostic <b>en lecture seule</b>. Aucune &eacute;criture noyau, aucun payload.
+Elle sert &agrave; voir <b>exactement</b> jusqu'&agrave; quelle &eacute;tape ta console arrive.</p>
+
+<div id="verdict">Lecture des capacit&eacute;s de la console&hellip;</div>
+
+<div class="card">
+  <h2>1. Capacit&eacute;s du navigateur</h2>
+  <div id="caps"></div>
+</div>
+
+<div class="card">
+  <h2>2. Fichiers du host</h2>
+  <div id="files"></div>
+</div>
+
+<div class="card">
+  <h2>3. Test du primitif WebKit (userland seulement)</h2>
+  <p class="sub" style="margin:.1rem 0 .6rem">Ce test ne touche <b>pas</b> au noyau. Il essaie juste
+  d'obtenir une lecture/&eacute;criture m&eacute;moire en userland. C'est l'&eacute;tape qui casse le plus souvent.</p>
+  <button id="prim">Tester le primitif</button>
+  <button id="copy" class="ghost">Copier le rapport</button>
+  <pre id="primOut">Pas encore lanc&eacute;.</pre>
+</div>
+
+<p class="sub"><a href="jb.html">&larr; Retour au host</a> &middot; <a href="diag.html">Diagnostic complet</a></p>
+
+<script>
+(function () {
+  "use strict";
+  var ua = navigator.userAgent || "";
+  var isPs4 = /PlayStation\s*4/i.test(ua);
+  var m = /PlayStation\s*4[\/\s]+(\d+)\.(\d+)/i.exec(ua);
+  var fw = m ? (m[1] + "." + m[2]) : null;
+
+  function line(host, state, key, val) {
+    var d = document.createElement("div");
+    d.className = "step " + state;
+    var t = document.createElement("span");
+    t.className = "tag";
+    t.textContent = state === "ok" ? "OK" : state === "bad" ? "NON" : state === "warn" ? "!" : "-";
+    var k = document.createElement("span");
+    k.className = "k";
+    k.textContent = key;
+    var v = document.createElement("span");
+    v.className = "v";
+    v.textContent = (val === undefined || val === null) ? "" : String(val);
+    d.appendChild(t); d.appendChild(k); d.appendChild(v);
+    host.appendChild(d);
+    return d;
+  }
+
+  function probe(name, fn) {
+    try {
+      var r = fn();
+      return { ok: r !== false, val: (r === true ? "disponible" : r) };
+    } catch (e) {
+      return { ok: false, val: (e && e.name ? e.name : "erreur") + " : " + (e && e.message ? e.message : "") };
+    }
+  }
+
+  var caps = document.getElementById("caps");
+  var checks = [
+    ["JavaScript", function () { return "actif"; }],
+    ["PlayStation 4", function () { return isPs4 ? "oui" : "non (navigateur PC)"; }],
+    ["Firmware (User-Agent)", function () { return fw ? fw + " (indicatif)" : "non fourni"; }],
+    ["Modules ES", function () { return ("noModule" in document.createElement("script")) ? "supportes" : "NON supportes"; }],
+    ["Promise", function () { return typeof Promise === "function" ? "disponible" : false; }],
+    ["fetch", function () { return typeof fetch === "function" ? "disponible" : false; }],
+    ["ArrayBuffer", function () { return typeof ArrayBuffer === "function" ? "disponible" : false; }],
+    ["Symbol", function () { return typeof Symbol === "function" ? "disponible" : false; }],
+    ["Proxy", function () { return typeof Proxy === "function" ? "disponible" : false; }],
+    ["BigInt", function () { return typeof BigInt === "function" ? "disponible" : false; }],
+    ["WebAssembly", function () { return typeof WebAssembly === "object" ? "disponible" : false; }],
+    ["Worker", function () { return typeof Worker === "function" ? "disponible" : false; }],
+    ["localStorage", function () { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); return "disponible"; }],
+    ["sessionStorage", function () { sessionStorage.setItem("__t", "1"); sessionStorage.removeItem("__t"); return "disponible"; }],
+    ["Ecran", function () { return screen.width + " x " + screen.height; }]
+  ];
+  var allOk = true, critical = true;
+  for (var i = 0; i < checks.length; i++) {
+    var p = probe(checks[i][0], checks[i][1]);
+    line(caps, p.ok ? "ok" : "bad", checks[i][0], p.val);
+    if (!p.ok) allOk = false;
+    if (!p.ok && /Symbol|Proxy|BigInt|ArrayBuffer|JavaScript/.test(checks[i][0])) critical = false;
+  }
+
+  var files = document.getElementById("files");
+  var NEED = ["jb.html", "jb.legacy.js", "kylian.bin", "patchset-1352.bin", "patchset-1400.bin", "patchset-1402.bin"];
+  var pending = NEED.length;
+  NEED.forEach(function (f) {
+    var el = line(files, "idle", f, "test en cours...");
+    var v = el.lastChild;
+    fetch("./" + f + "?_tr=" + Date.now(), { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.arrayBuffer();
+      })
+      .then(function (b) {
+        el.className = "step ok";
+        el.firstChild.textContent = "OK";
+        v.textContent = b.byteLength + " octets";
+      })
+      .catch(function (e) {
+        el.className = "step bad";
+        el.firstChild.textContent = "NON";
+        v.textContent = (e && e.message) ? e.message : "echec";
+      })
+      .then(function () {
+        pending--;
+        if (pending === 0) verdict();
+      });
+  });
+
+  function verdict() {
+    var v = document.getElementById("verdict");
+    if (!critical) {
+      v.className = "bad";
+      v.textContent = "Cette console n'a pas les fonctions JavaScript requises par l'exploit " +
+        "(Symbol / Proxy / BigInt / ArrayBuffer). Aucun jailbreak n'est possible depuis ce navigateur.";
+      return;
+    }
+    if (!allOk) {
+      v.className = "warn";
+      v.textContent = "Le navigateur fonctionne, mais certains fichiers du host ne se chargent pas. " +
+        "Regarde la section 2 : c'est la cause la plus probable.";
+      return;
+    }
+    v.className = "ok";
+    v.textContent = "Le navigateur et tous les fichiers sont OK (firmware " + (fw || "inconnu") + "). " +
+      "Lance maintenant le test du primitif (section 3) et copie-moi le resultat.";
+  }
+
+  var primOut = document.getElementById("primOut");
+  document.getElementById("prim").onclick = function () {
+    var btn = this;
+    btn.disabled = true;
+    primOut.textContent = "Chargement du test...";
+    var s = document.createElement("script");
+    s.src = "./trace-prim.js?v=sis4";
+    s.onerror = function () {
+      primOut.textContent = "Impossible de charger trace-prim.js (fichier absent ou bloque).";
+      btn.disabled = false;
+    };
+    s.onload = function () {
+      if (typeof window.__tracePrimitive !== "function") {
+        primOut.textContent = "trace-prim.js charge mais __tracePrimitive absent.";
+        btn.disabled = false;
+        return;
+      }
+      primOut.textContent = "Test en cours (10 s max)...";
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        primOut.textContent = "AUCUNE REPONSE apres 10 s.\n" +
+          "Cela veut dire que le primitif WebKit tourne mais ne rend jamais la main :\n" +
+          "le moteur JavaScript de cette console n'est pas vulnerable de cette facon.";
+        var v1 = document.getElementById("verdict");
+        v1.className = "bad";
+        v1.textContent = "PRIMITIF : aucune reponse en 10 s. Copie le rapport (bouton ci-dessous) et envoie-le.";
+        btn.disabled = false;
+      }, 10000);
+      window.__tracePrimitive(function (res) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        var txt = "resultat : " + (res && res.ok ? "PRIMITIF OBTENU" : "ECHEC") + "\n";
+        if (res && res.error) txt += "erreur   : " + res.error + "\n";
+        if (res && res.events) txt += "journal  :\n" + res.events + "\n";
+        primOut.textContent = txt;
+        var v2 = document.getElementById("verdict");
+        if (res && res.ok) {
+          v2.className = "ok";
+          v2.textContent = "PRIMITIF OBTENU sur cette console. Le userland est vulnerable : " +
+            "la suite (noyau + GoldHEN) doit pouvoir demarrer. Copie le rapport et envoie-le.";
+        } else {
+          v2.className = "bad";
+          v2.textContent = "PRIMITIF : ECHEC (" + ((res && res.error) || "sans detail") + "). " +
+            "Copie le rapport ci-dessous et envoie-le : c'est exactement l'etape qui bloque.";
+        }
+        btn.disabled = false;
+      });
+    };
+    document.body.appendChild(s);
+  };
+
+  document.getElementById("copy").onclick = function () {
+    var parts = ["SISKYL trace " + new Date().toISOString(), "UA: " + ua];
+    var nodes = document.querySelectorAll("#caps .step, #files .step");
+    for (var i = 0; i < nodes.length; i++) parts.push(nodes[i].textContent);
+    parts.push("PRIMITIF: " + primOut.textContent);
+    var txt = parts.join("\n");
+    try {
+      navigator.clipboard.writeText(txt).then(function () {
+        document.getElementById("copy").textContent = "Copie !";
+      }, function () { fallback(txt); });
+    } catch (e) { fallback(txt); }
+    function fallback(t) {
+      primOut.textContent = t;
+      document.getElementById("copy").textContent = "Selectionne le texte ci-dessus";
+    }
+  };
+})();
+</script>
+</body>
+</html>

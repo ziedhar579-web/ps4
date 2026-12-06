@@ -149,3 +149,24 @@ pip install playwright && playwright install chromium   # si nécessaire
 python3 tests/run_tests.py
 cat tests/report.json
 ```
+
+---
+
+## 9. build `sis4` — résultats WebKit + User-Agent PS4 (réels)
+
+Exécuté avec Playwright **WebKit 26.4** et un User-Agent PS4, clic sur Start, 25 s d'observation.
+
+| Firmware | Bundle chargé | `#msg` | `#status` | Erreurs page | Requêtes échouées |
+|---|---|---|---|---|---|
+| 13.52 | `jb.legacy.js?v=sis4` | ECHEC | Echec | 0 | 0 |
+| 14.02 | `jb.legacy.js?v=sis4` | ECHEC | Echec | 0 | 0 |
+| 14.04 | `jb.legacy.js?v=sis4` | NON PRIS EN CHARGE | Non pris en charge | 0 | 0 |
+
+Le point important : `jb.legacy.js` **apparaît dans `document.scripts` et s'exécute** (l'ancien bug était un module ES jamais exécuté, silencieusement). L'échec affiché est désormais visible et expliqué, plus un écran figé.
+
+`trace.html` testé dans les mêmes conditions : capacités lues, 5 fichiers testés, bouton primitif exécuté, journal rendu :
+`ADDROF-THREW TypeError: Symbol.prototype.toString requires that |this| be a symbol` puis `CORE-GIVE-UP reason=attempt-ceiling`.
+C'est le comportement attendu d'un WebKit **à jour** ; sur la PS4 de l'utilisateur, ce même journal dira si le moteur est vulnérable ou non.
+
+### Ce que ça ne prouve toujours pas
+- Que le jailbreak aboutit sur une PS4 physique. Seul `trace.html` exécuté **sur la console** peut le dire.

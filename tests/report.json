@@ -54,13 +54,18 @@
       "file": "rpc_worker.js",
       "ok": true,
       "err": ""
+    },
+    {
+      "file": "trace-prim.js",
+      "ok": true,
+      "err": ""
     }
   ],
   "http": [
     {
       "file": "index.html",
       "status": 200,
-      "bytes": 1167,
+      "bytes": 1195,
       "ok": true
     },
     {
@@ -76,15 +81,27 @@
       "ok": true
     },
     {
+      "file": "trace.html",
+      "status": 200,
+      "bytes": 11238,
+      "ok": true
+    },
+    {
       "file": "jb.js",
       "status": 200,
-      "bytes": 147595,
+      "bytes": 151537,
       "ok": true
     },
     {
       "file": "jb.legacy.js",
       "status": 200,
-      "bytes": 781996,
+      "bytes": 785385,
+      "ok": true
+    },
+    {
+      "file": "trace-prim.js",
+      "status": 200,
+      "bytes": 319391,
       "ok": true
     },
     {
@@ -114,7 +131,7 @@
     {
       "file": "ps4_offsets.js",
       "status": 200,
-      "bytes": 18915,
+      "bytes": 19210,
       "ok": true
     },
     {
@@ -168,7 +185,7 @@
     {
       "file": "README.md",
       "status": 200,
-      "bytes": 7738,
+      "bytes": 8849,
       "ok": true
     },
     {
@@ -202,6 +219,14 @@
       "console_errors": [],
       "http_4xx": [],
       "ok": true
+    },
+    {
+      "page": "trace.html",
+      "title": "SISKYL · Trace PS4 (lecture seule)",
+      "pageerrors": [],
+      "console_errors": [],
+      "http_4xx": [],
+      "ok": true
     }
   ],
   "links": [
@@ -230,6 +255,18 @@
     {
       "from": "diag.html",
       "href": "jb.html",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "from": "trace.html",
+      "href": "jb.html",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "from": "trace.html",
+      "href": "diag.html",
       "status": 200,
       "ok": true
     }
@@ -292,9 +329,9 @@
       "expected": "chain",
       "detected_fw": "13.52",
       "chain": "Afterglow",
-      "msg": "Prêt",
-      "status": "Jailbreaking",
-      "body_class": "running",
+      "msg": "ECHEC",
+      "status": "Echec",
+      "body_class": "fail",
       "pageerrors": [],
       "ok": true
     },
@@ -303,9 +340,9 @@
       "expected": "chain",
       "detected_fw": "14.00",
       "chain": "Afterglow",
-      "msg": "Prêt",
-      "status": "Jailbreaking",
-      "body_class": "running",
+      "msg": "ECHEC",
+      "status": "Echec",
+      "body_class": "fail",
       "pageerrors": [],
       "ok": true
     },
@@ -314,9 +351,9 @@
       "expected": "chain",
       "detected_fw": "14.02",
       "chain": "Afterglow",
-      "msg": "Prêt",
-      "status": "Jailbreaking",
-      "body_class": "running",
+      "msg": "ECHEC",
+      "status": "Echec",
+      "body_class": "fail",
       "pageerrors": [],
       "ok": true
     },
@@ -326,7 +363,7 @@
       "detected_fw": "14.04",
       "chain": "aucune",
       "msg": "NON PRIS EN CHARGE",
-      "status": "Almost done",
+      "status": "Non pris en charge",
       "body_class": "fail",
       "pageerrors": [],
       "ok": true
@@ -337,7 +374,7 @@
       "detected_fw": "12.00",
       "chain": "aucune",
       "msg": "NON PRIS EN CHARGE",
-      "status": "Almost done",
+      "status": "Non pris en charge",
       "body_class": "fail",
       "pageerrors": [],
       "ok": true

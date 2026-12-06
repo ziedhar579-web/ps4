@@ -63,3 +63,23 @@
 ## build précédent
 - Cohérence 14.04 non supporté.
 - Retrait de l'AppCache (source de version périmée) + serveur `no-store`.
+
+## build `sis4` — 2026-12-06 — instrument de diagnostic + correctifs d'honnêteté
+
+### Ajouté
+- **`trace.html` + `trace-prim.js`** : page de diagnostic en lecture seule pour la console. Elle affiche (1) les capacités réelles du moteur (modules ES, Promise, fetch, Symbol, Proxy, BigInt, WebAssembly, Worker, stockage), (2) le résultat du téléchargement de chaque fichier du host (`no-store`), (3) un bouton « Tester le primitif » qui exécute réellement le userland WebKit et rend un journal étape par étape, avec un délai de 10 s qui explique l'absence de réponse. Bouton « Copier le rapport » pour transmission.
+- `tests/ps4_webkit_run.py` : lance `jb.html` dans **WebKit** avec un User-Agent PS4, clique sur Start et capture état final, erreurs de page et requêtes échouées.
+
+### Corrigé
+- **Faux « Almost done » sur un firmware refusé** : le `finally` émettait `PROOF-SUMMARY-FINAL` (tag contenant `FINAL` → libellé « Almost done ») même après un refus. Le marqueur n'est plus émis quand `refused` est vrai, et `#status` est forcé à « Non pris en charge » après `__fbShowRetry()`.
+- **Cache du bundle** : `?v=sis3` → `?v=sis4` partout (jb.html, jb.js, afterglow.js, index.html, trace.html), pour que la PS4 ne rejoue pas l'ancien `jb.legacy.js` mis en cache.
+- **`index.html`** redirige maintenant vers `jb.html?v=sis4` (avant : `jb.html` sans version, donc cache navigateur possible).
+
+### Vérifié (réel, WebKit + UA PS4)
+- `jb.legacy.js` est bien chargé et exécuté (il apparaît dans `document.scripts`), zéro erreur de page, zéro requête en échec.
+- 13.52 / 14.02 : la chaîne démarre puis affiche `ECHEC` + explication (le primitif échoue sur le WebKit *moderne* du test, ce qui est attendu et documenté).
+- 14.04 : refus immédiat, statut « Non pris en charge », aucune écriture.
+- Suite complète : **0 échec**, 22/22 ressources en 200.
+
+### Limite inchangée
+- Aucun test sur console physique. `trace.html` existe précisément pour obtenir ce résumé depuis la console de l'utilisateur.

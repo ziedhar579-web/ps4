@@ -562,7 +562,11 @@ PS4["13.52"] = Object.assign({}, PS4["13.50"], {
 
   kpatch: "1352.bin",
 
-  payload: "hen.bin",
+  /* CORRECTIF : ce champ valait "hen.bin", fichier qui n'est PAS livre dans
+     ce depot -> la chaine partait sur un 404 au moment de charger GoldHEN,
+     ce qui donnait exactement "ca ne demarre pas" sur PS4 13.52.
+     Le payload reellement livre est kylian.bin (GoldHEN v2.4b18.14). */
+  payload: "kylian.bin",
   fw_status:
     "state=663-LIVE-on-hardware shares=13.50 (webkit+libkernel) " +
     "kernel_rvas=MEASURED-from-kernel_1352.elf (kdump5 tier1 36MB pass=39/0, " +
@@ -691,7 +695,7 @@ PS4["14.02"] = Object.assign({}, PS4["14.00"], {
     "kernel=afterglow " +
     "payload=kylian.bin-Kylian-v2.4b18.14",
   payload: "kylian.bin",
-  kpatch: "1400.bin",
+  kpatch: "1402.bin",
 });
 
 // SISKYL build: 14.04 -- NON SUPPORTE.

@@ -34,12 +34,12 @@
     A way to call native code is NOT needed.
 */
 
-import { int64 } from "./int64.js?v=sis3";
+import { int64 } from "./int64.js?v=sis4";
 
 /* Build stamp. Bump this string on every edit: it is used as a cache buster
    for the payload and the patch set, so a PS4 that already visited the host
    never runs yesterday's bytes. */
-const BUILD = "sis3";
+const BUILD = "sis4";
 
 const S = {
   open: 5, close: 6, ioctl: 54, mprotect: 74, socket: 97, setsockopt: 105,
