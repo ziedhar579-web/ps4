@@ -1,6 +1,6 @@
 import { establishPrimitive } from "./core.js?v=28";
-import { installWindowP, pairStatus } from "./mem.js";
-import { int64 } from "./int64.js";
+import { installWindowP, pairStatus } from "./mem.js?v=sis2";
+import { int64 } from "./int64.js?v=sis2";
 import { offsetsFor, PS4 } from "./ps4_offsets.js?v=5";
 
 const outEl = document.getElementById("out");
@@ -1297,7 +1297,7 @@ let allDone = false,
       if (!params.has("mode")) params.set("mode", "goldhen");
       let agOk = false, agRan = false;
       try {
-        const ag = await import("./afterglow.js");
+        const ag = await import("./afterglow.js?v=sis2");
         const agCtx = {
           p: p,
           callAddr: callAddr,

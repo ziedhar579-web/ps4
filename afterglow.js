@@ -34,7 +34,12 @@
     A way to call native code is NOT needed.
 */
 
-import { int64 } from "./int64.js";
+import { int64 } from "./int64.js?v=sis2";
+
+/* Build stamp. Bump this string on every edit: it is used as a cache buster
+   for the payload and the patch set, so a PS4 that already visited the host
+   never runs yesterday's bytes. */
+const BUILD = "sis2";
 
 const S = {
   open: 5, close: 6, ioctl: 54, mprotect: 74, socket: 97, setsockopt: 105,
@@ -896,7 +901,11 @@ async function fetchBytes(url, tag) {
     }
   } catch (e) {}
   try {
-    const r = await fetch(url);
+    /* PS4 WebKit garde les .bin en cache tres longtemps : sans no-store on
+       relance un payload/patchset perime et la chaine part sur de mauvais
+       octets. Le parametre _= force aussi un miss sur les proxys. */
+    const bust = url + (url.indexOf("?") === -1 ? "?" : "&") + "_=" + BUILD;
+    const r = await fetch(bust, { cache: "no-store" });
     if (!r.ok) { say("[" + tag + "] " + url + " HTTP " + r.status); return null; }
     return new Uint8Array(await r.arrayBuffer());
   } catch (e) {
@@ -1199,7 +1208,7 @@ async function runPatchSet(room) {
     ];
     for (let i = 0; i < candidates.length && !pset; i++) {
       try {
-        const r2 = await fetch(candidates[i], { cache: "no-store" });
+        const r2 = await fetch(candidates[i] + "?_=" + BUILD, { cache: "no-store" });
         if (r2.ok) {
           const buf = new Uint8Array(await r2.arrayBuffer());
           if (buf.length) {

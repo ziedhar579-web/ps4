@@ -1,5 +1,23 @@
 # SISKYL · PS4 GoldHEN Host — 13.52 / 14.00 / 14.02
 
+
+## Build `sis2` — correctif cache (important)
+
+Le navigateur PS4 garde les fichiers `.js` et `.bin` en cache tres longtemps.
+Cela pouvait relancer **l'ancien** `afterglow.js` (celui qui aliasait 14.02 sur
+14.04) et un **payload perime**, d'ou des echecs inexplicables.
+
+Corrige dans ce build :
+
+- `afterglow.js`, `mem.js`, `int64.js` sont maintenant importes avec `?v=sis2`
+  (plus de module perime).
+- `fetchBytes()` et le chargement du patch set utilisent
+  `cache: "no-store"` **et** un parametre `_=sis2` : le payload et le patch set
+  sont toujours retelecharges depuis le reseau.
+- Le pied de page affiche le build (`build sis2`). Si tu vois autre chose,
+  tu es sur une version en cache : recharge la page.
+
+
 ## 🔗 Lien à partager (version courte)
 
 ```
@@ -11,7 +29,7 @@ allumé, aucun DNS à configurer. HTTPS, à jour, accessible partout.
 
 QR code prêt pour les vidéos / miniatures : [`qr-code.png`](qr-code.png)
 
-Lien long équivalent : `https://ziedhar579-web.github.io/SISKYL-GoldHEN-Host/jb.html`
+Lien direct : `https://ziedhar579-web.github.io/ps4/jb.html`
 
 ---
 
